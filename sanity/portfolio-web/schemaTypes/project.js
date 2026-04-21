@@ -1,0 +1,60 @@
+export default {
+  name: 'project',
+  title: 'Project',
+  type: 'document',
+  fields: [
+    {
+      name: 'title',
+      title: 'Title',
+      type: 'string',
+      validation: Rule => Rule.required()
+    },
+    {
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      validation: Rule => Rule.required()
+    },
+    {
+      name: 'category',
+      title: 'Category',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Vue', value: 'Vue' },
+          { title: 'Angular', value: 'Angular' }
+        ]
+      },
+      validation: Rule => Rule.required()
+    },
+    {
+      name: 'tags',
+      title: 'Tags',
+      type: 'array',
+      of: [{ type: 'reference', to: [{ type: 'skill' }] }]
+    },
+    {
+      name: 'mainImage',
+      title: 'Main Image',
+      type: 'image',
+      options: {
+        hotspot: true
+      }
+    },
+    {
+      name: 'link',
+      title: 'Live Link',
+      type: 'url'
+    },
+    {
+      name: 'github',
+      title: 'GitHub Link',
+      type: 'url'
+    },
+    {
+      name: 'order',
+      title: 'Display Order',
+      type: 'number'
+    }
+  ]
+}
