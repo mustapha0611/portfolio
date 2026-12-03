@@ -1,41 +1,95 @@
-# Vue + Sanity Portfolio
+# Sunusi Almustapha — Portfolio
 
-A cyberpunk-themed developer portfolio built with Vue 3 and Sanity.io.
+A monochrome editorial portfolio built with Vue 3, Vite, Tailwind CSS v4, GSAP, and Sanity.
+
+The visual system ("Monochrome Editorial") uses ink black, paper white, stone surfaces, hairline
+dividers, Syne display type, DM Sans body copy, and JetBrains Mono labels. Light and dark themes are
+driven by CSS variables on `data-theme`.
 
 ## Setup
 
 ### 1. Install dependencies
+
 ```bash
 npm install
 ```
 
 ### 2. Configure Sanity
+
 Copy `.env.example` to `.env` and add your Sanity project credentials:
+
 ```bash
 VITE_SANITY_PROJECT_ID=your-project-id
 VITE_SANITY_DATASET=production
 ```
 
-### 3. Set up Sanity Studio
-1. Create a new Sanity project: https://www.sanity.io
-2. Deploy the schemas in `sanity/schemas/` to your Sanity Studio
-3. Add your content (profile, skills, projects)
+### 3. Run the site
 
-### 4. Run development server
 ```bash
 npm run dev
 ```
 
-## Sanity Schema Types
+### 4. Build
 
-- **Profile**: Name, title, bio, email, social links
-- **Skill**: Name, category, display order
-- **Project**: Title, description, category, tags, images, links
+```bash
+npm run build
+npm run preview
+```
 
-## Features
-- Dark/light theme toggle
-- Project filtering (All/Web/Mobile/Tools)
-- Glitch text animations
-- Terminal-style contact form
-- Scroll-triggered animations
-- Fully responsive
+## Sanity Studio
+
+The active Studio lives in `sanity/portfolio-web` and matches the project ID used by the site.
+
+```bash
+cd sanity/portfolio-web
+npm install
+npm run dev      # local Studio
+npm run deploy   # deploy schema changes
+```
+
+### Content types
+
+- **Profile** — name, title, tagline, hero blurb, bio, email, roles, creator focus, degree, profile
+  year, contact blurb, social links.
+- **Project** — title, description, category, index label, architecture, focus, tags, image, live
+  link, GitHub link, display order.
+- **Skill** — name, category, display order.
+
+`indexLabel`, `architecture`, and `focus` are optional. Until they are filled in Studio, the site
+uses the editorial copy from the design for the six known projects. Unknown projects fall back to a
+generated index label.
+
+If Sanity is unreachable, the site renders a full set of fallback content so the layout never breaks.
+
+## Motion
+
+GSAP 3 + ScrollTrigger power the hero reveal, profile marquee, scroll fade-ups, project grid stagger,
+filter transitions, and accordion panels. Hooks use `data-animate` attributes, and every animation
+respects `prefers-reduced-motion`.
+
+## Structure
+
+```text
+src/
+  App.vue                      data loading, theme state, toast
+  sanity.js                    Sanity client and queries
+  style.css                    Tailwind v4 theme tokens and base styles
+  composables/
+    usePortfolioMotion.js      hero reveal, marquee, scroll fade-ups
+  components/
+    AppIcon.vue                inline SVG icon set
+    ProjectCard.vue            project card + GSAP accordion
+    sections/
+      SiteHeader.vue
+      HeroSection.vue
+      ProjectsSection.vue
+      AboutSection.vue
+      ContactSection.vue
+      SiteFooter.vue
+```
+
+## Deployment
+
+The site is a static Vite build. Deploy the `dist` output to your existing host (Netlify, Vercel,
+Cloudflare Pages, etc.) and keep the `VITE_SANITY_*` environment variables configured there. No
+routing or hosting changes are required.

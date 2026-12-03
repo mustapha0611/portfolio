@@ -1,0 +1,175 @@
+<template>
+  <article
+    class="project-card flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-lg transition-[transform,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface"
+  >
+    <div class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="rounded-sm bg-primary px-2.5 py-1 font-label text-label-sm text-on-primary">
+          {{ category }}
+        </span>
+        <span class="font-label text-label-sm text-outline">{{ indexLabel }}</span>
+      </div>
+
+      <header>
+        <h3 class="font-headline text-headline-md text-on-surface">{{ project.title }}</h3>
+      </header>
+
+      <p class="text-pretty font-body text-body-md text-on-surface-variant">
+        {{ project.description }}
+      </p>
+
+      <div v-if="tags.length" class="flex flex-wrap gap-gutter-xs pt-1">
+        <span
+          v-for="tag in tags"
+          :key="tag"
+          class="rounded-sm bg-surface-low px-2.5 py-1 font-label text-label-sm uppercase text-on-surface-variant"
+        >
+          {{ tag }}
+        </span>
+      </div>
+    </div>
+
+    <div
+      v-if="hasDetails"
+      :id="panelId"
+      ref="panel"
+      class="accordion-panel hidden overflow-hidden border-t border-outline-variant"
+    >
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md">
+        <div v-if="project.architecture">
+          <p class="mb-1 font-label text-label-sm text-outline">ARCHITECTURE</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ project.architecture }}</p>
+        </div>
+        <div v-if="project.focus">
+          <p class="mb-1 font-label text-label-sm text-outline">FOCUS</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ project.focus }}</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+      <button
+        v-if="hasDetails"
+        type="button"
+        class="accordion-trigger inline-flex items-center gap-1 rounded-sm font-body text-label-lg text-on-surface hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        :aria-expanded="open"
+        :aria-controls="panelId"
+        @click="toggleDetails"
+      >
+        <span>Project details</span>
+        <AppIcon
+          name="chevron-down"
+          :size="18"
+          class="transition-transform duration-accordion-expand ease-accordion-expand"
+          :class="{ 'rotate-180': open }"
+        />
+      </button>
+
+      <div class="ml-auto flex items-center gap-gutter-md">
+        <a
+          v-if="project.link"
+          :href="project.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 font-body text-label-lg text-on-surface hover:underline"
+        >
+          <span>Live</span>
+          <AppIcon name="arrow-up-right" :size="16" />
+        </a>
+        <a
+          v-if="project.github"
+          :href="project.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
+        >
+          GitHub
+        </a>
+      </div>
+    </footer>
+  </article>
+</template>
+
+<script setup>
+import { computed, onBeforeUnmount, ref } from 'vue'
+import gsap from 'gsap'
+import AppIcon from './AppIcon.vue'
+
+const props = defineProps({
+  project: {
+    type: Object,
+    required: true,
+  },
+  index: {
+    type: Number,
+    default: 0,
+  },
+})
+
+const open = ref(false)
+const panel = ref(null)
+
+const category = computed(() => (props.project.category || 'PROJECT').toUpperCase())
+
+const indexLabel = computed(
+  () =>
+    props.project.indexLabel ||
+    `${String(props.index + 1).padStart(2, '0')} / ${category.value}`,
+)
+
+const tags = computed(() => (Array.isArray(props.project.tags) ? props.project.tags : []))
+
+const hasDetails = computed(() => Boolean(props.project.architecture || props.project.focus))
+
+const panelId = computed(
+  () => `project-details-${props.project._id || props.index}`,
+)
+
+function toggleDetails() {
+  const el = panel.value
+  if (!el) return
+
+  open.value = !open.value
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (prefersReducedMotion) {
+    el.classList.toggle('hidden', !open.value)
+    return
+  }
+
+  gsap.killTweensOf(el)
+
+  if (open.value) {
+    el.classList.remove('hidden')
+    gsap.fromTo(
+      el,
+      { height: 0, opacity: 0 },
+      {
+        height: 'auto',
+        opacity: 1,
+        duration: 0.24,
+        ease: 'power2.out',
+        onComplete: () => {
+          el.style.height = ''
+        },
+      },
+    )
+  } else {
+    gsap.to(el, {
+      height: 0,
+      opacity: 0,
+      duration: 0.22,
+      ease: 'power2.in',
+      onComplete: () => {
+        el.classList.add('hidden')
+        el.style.height = ''
+      },
+    })
+  }
+}
+
+onBeforeUnmount(() => {
+  if (panel.value) gsap.killTweensOf(panel.value)
+})
+</script>

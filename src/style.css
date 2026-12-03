@@ -1,11 +1,213 @@
-/* Minimal reset - main styles in App.vue */
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-on-primary-container: var(--c-on-primary-container);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-on-primary-soft: var(--c-on-primary-soft);
+  --color-secondary: var(--c-secondary);
+  --color-on-secondary: var(--c-on-secondary);
+  --color-secondary-soft: var(--c-secondary-soft);
+  --color-on-secondary-soft: var(--c-on-secondary-soft);
+  --color-surface: var(--c-surface);
+  --color-surface-lowest: var(--c-surface-lowest);
+  --color-surface-low: var(--c-surface-low);
+  --color-surface-container: var(--c-surface-container);
+  --color-surface-high: var(--c-surface-high);
+  --color-on-surface: var(--c-on-surface);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
+  --color-success: var(--c-success);
+  --color-on-success: var(--c-on-success);
+  --color-success-soft: var(--c-success-soft);
+  --color-on-success-soft: var(--c-on-success-soft);
+  --color-error: var(--c-error);
+  --color-on-error: var(--c-on-error);
+
+  --font-display: "Syne", sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-title: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "JetBrains Mono", monospace;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.75px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.3px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 500;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 56px;
+  --spacing-section-lg: 88px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --ease-state-change: ease-out;
+  --ease-accordion-expand: cubic-bezier(0.2, 0, 0, 1);
 }
 
-html, body, #app {
-  width: 100%;
-  height: 100%;
+@utility duration-state-change {
+  transition-duration: 150ms;
+}
+
+@utility duration-accordion-expand {
+  transition-duration: 240ms;
+}
+
+:root {
+  color-scheme: light;
+
+  --c-primary: #0a0a0a;
+  --c-on-primary: #ffffff;
+  --c-primary-container: #262626;
+  --c-on-primary-container: #fafafa;
+  --c-primary-soft: #ededec;
+  --c-on-primary-soft: #141414;
+  --c-secondary: #1f1f1f;
+  --c-on-secondary: #ffffff;
+  --c-secondary-soft: #e4e4e2;
+  --c-on-secondary-soft: #141414;
+  --c-surface: #fafafa;
+  --c-surface-lowest: #ffffff;
+  --c-surface-low: #f4f4f2;
+  --c-surface-container: #eaeae8;
+  --c-surface-high: #dededc;
+  --c-on-surface: #0a0a0a;
+  --c-on-surface-variant: #404040;
+  --c-outline: #525252;
+  --c-outline-variant: #d4d4d2;
+  --c-success: #141414;
+  --c-on-success: #ffffff;
+  --c-success-soft: #ededeC;
+  --c-on-success-soft: #141414;
+  --c-error: #262626;
+  --c-on-error: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-primary: #fafafa;
+  --c-on-primary: #0a0a0a;
+  --c-primary-container: #e5e5e5;
+  --c-on-primary-container: #0a0a0a;
+  --c-primary-soft: #1a1a1a;
+  --c-on-primary-soft: #fafafa;
+  --c-secondary: #e5e5e5;
+  --c-on-secondary: #0a0a0a;
+  --c-secondary-soft: #242424;
+  --c-on-secondary-soft: #fafafa;
+  --c-surface: #0a0a0a;
+  --c-surface-lowest: #121212;
+  --c-surface-low: #1a1a1a;
+  --c-surface-container: #242424;
+  --c-surface-high: #2e2e2e;
+  --c-on-surface: #fafafa;
+  --c-on-surface-variant: #b8b8b8;
+  --c-outline: #a3a3a3;
+  --c-outline-variant: #2e2e2e;
+  --c-success: #fafafa;
+  --c-on-success: #0a0a0a;
+  --c-success-soft: #1a1a1a;
+  --c-on-success-soft: #fafafa;
+  --c-error: #e5e5e5;
+  --c-on-error: #0a0a0a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--c-surface);
+    color: var(--c-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--c-on-surface);
+    color: var(--c-surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-on-surface);
+    outline-offset: 3px;
+  }
+}
+
+#profile-marquee {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

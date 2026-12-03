@@ -1,5 +1,5 @@
 import { createClient } from '@sanity/client'
-import imageUrlBuilder from '@sanity/image-url'
+import { createImageUrlBuilder } from '@sanity/image-url'
 
 export const config = {
   projectId: import.meta.env.VITE_SANITY_PROJECT_ID || 'your-project-id',
@@ -10,7 +10,7 @@ export const config = {
 
 export const client = createClient(config)
 
-const builder = imageUrlBuilder(client)
+const builder = createImageUrlBuilder(client)
 
 export function urlFor(source) {
   return builder.image(source)
@@ -22,6 +22,9 @@ export async function getProjects() {
     title,
     description,
     category,
+    indexLabel,
+    architecture,
+    focus,
     "tags": tags[]->name,
     "imageUrl": mainImage.asset->url,
     link,
@@ -43,6 +46,13 @@ export async function getProfile() {
     title,
     bio,
     email,
-    socials
+    socials,
+    tagline,
+    heroBlurb,
+    roles,
+    creator,
+    degree,
+    year,
+    contactBlurb
   }`)
 }

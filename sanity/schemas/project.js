@@ -28,6 +28,24 @@ export default {
       validation: Rule => Rule.required()
     },
     {
+      name: 'indexLabel',
+      title: 'Index Label',
+      type: 'string',
+      description: 'Optional eyebrow shown on the card, e.g. "01 / ENTERPRISE".'
+    },
+    {
+      name: 'architecture',
+      title: 'Architecture',
+      type: 'text',
+      description: 'Shown in the expandable "Project details" panel.'
+    },
+    {
+      name: 'focus',
+      title: 'Focus',
+      type: 'text',
+      description: 'Shown in the expandable "Project details" panel.'
+    },
+    {
       name: 'tags',
       title: 'Tags',
       type: 'array',
