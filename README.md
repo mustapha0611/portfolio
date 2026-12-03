@@ -39,6 +39,7 @@ npm run preview
 ## Sanity Studio
 
 The active Studio lives in `sanity/portfolio-web` and matches the project ID used by the site.
+It is deployed at **https://sunusi-portfolio.sanity.studio/**.
 
 ```bash
 cd sanity/portfolio-web
