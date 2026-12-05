@@ -47,7 +47,8 @@ export async function getExperience() {
     company,
     location,
     period,
-    highlights
+    highlights,
+    highlightsMobile
   }`)
 }
 

@@ -33,6 +33,13 @@ export default {
       description: 'Bullet points shown under the role.'
     },
     {
+      name: 'highlightsMobile',
+      title: 'Highlights (Mobile)',
+      type: 'array',
+      of: [{ type: 'text' }],
+      description: 'Shorter bullet points for small screens. Falls back to Highlights when empty.'
+    },
+    {
       name: 'order',
       title: 'Display Order',
       type: 'number'

@@ -39,8 +39,17 @@
           </p>
 
           <ul
+            v-if="mobileHighlights(item).length"
+            class="flex list-disc flex-col gap-gutter-xs pl-5 pt-1 font-body text-body-sm text-on-surface-variant md:hidden"
+          >
+            <li v-for="(highlight, index) in mobileHighlights(item)" :key="index">
+              {{ highlight }}
+            </li>
+          </ul>
+
+          <ul
             v-if="item.highlights?.length"
-            class="flex list-disc flex-col gap-gutter-xs pl-5 pt-1 font-body text-body-sm text-on-surface-variant md:text-body-md"
+            class="hidden list-disc flex-col gap-gutter-xs pl-5 pt-1 font-body text-body-md text-on-surface-variant md:flex"
           >
             <li v-for="(highlight, index) in item.highlights" :key="index">
               {{ highlight }}
@@ -62,5 +71,9 @@ defineProps({
 
 function companyLine(item) {
   return [item.company, item.location].filter(Boolean).join(' · ')
+}
+
+function mobileHighlights(item) {
+  return item.highlightsMobile?.length ? item.highlightsMobile : item.highlights || []
 }
 </script>

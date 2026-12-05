@@ -12,8 +12,17 @@
 
     <SiteFooter :profile="profile" />
 
+    <button
+      type="button"
+      aria-label="Back to top"
+      class="fixed bottom-5 right-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-primary text-on-primary shadow-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:bottom-6 md:right-6 md:h-11 md:w-11"
+      @click="scrollToTop"
+    >
+      <AppIcon name="arrow-up" :size="20" />
+    </button>
+
     <div
-      class="pointer-events-none fixed bottom-6 right-6 z-50 max-w-sm rounded-md border px-gutter-lg py-gutter-md font-body text-body-sm transition-all duration-300"
+      class="pointer-events-none fixed bottom-20 right-5 z-50 max-w-sm rounded-md border px-gutter-lg py-gutter-md font-body text-body-sm transition-all duration-300 md:bottom-24 md:right-6"
       :class="[
         toast.show ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
         toast.type === 'success'
@@ -33,6 +42,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import gsap from 'gsap'
 import { getExperience, getProfile, getProjects, getSkills } from './sanity'
 import { usePortfolioMotion } from './composables/usePortfolioMotion'
+import AppIcon from './components/AppIcon.vue'
 import SiteHeader from './components/sections/SiteHeader.vue'
 import HeroSection from './components/sections/HeroSection.vue'
 import ProjectsSection from './components/sections/ProjectsSection.vue'
@@ -187,11 +197,14 @@ const fallbackExperience = [
     location: 'Remote',
     period: 'AUG 2025 — PRESENT',
     highlights: [
-      'Built and shipped full-stack features (Angular + Spring Boot) across 5 production government platforms — NSIA PVMS, NSIA Procurement, NCC Procurement, NCC Licensing, and Tamsy — delivering 220+ commits over 8 months.',
-      'Owned core modules end-to-end on NSIA PVMS: financial bid password submission, evaluation sheet versioning with step reordering, performance evaluation lifecycle, and corporate vendor onboarding — including database migrations, permission checks, and end-to-end test coverage.',
-      'Led security remediation across 3 platforms (NCC Procurement, NCC Licensing, Tamsy): eliminated SQL-injection and XSS risks, hardened authentication/session handling, and externalized secrets to environment configuration in formal remediation specs.',
-      'Drove post-launch quality on NSIA PVMS through a 20-phase UAT bug-fix campaign and shipped reusable UI components (date-range picker, multi-line comment system) adopted across the NSIA platforms.',
-      'Built the frontend of TCMP, a full-stack training and certification platform serving 10+ interns per cohort, reducing manual certification workflows by ~70% and improving turnaround time.',
+      'Shipped Angular + Spring Boot features across 5 government platforms (NSIA PVMS, NSIA Procurement, NCC Procurement, NCC Licensing, Tamsy) with 220+ commits.',
+      'Owned NSIA PVMS core modules end-to-end (bid security, evaluation versioning, vendor onboarding) and drove a 20-phase UAT quality campaign.',
+      'Led SQLi/XSS security remediation across 3 platforms and built the TCMP frontend, cutting manual certification workflows by ~70%.',
+    ],
+    highlightsMobile: [
+      'Shipped Angular + Spring Boot features across 5 government platforms (NSIA PVMS, NCC, Tamsy) with 220+ commits.',
+      'Owned NSIA PVMS core modules end-to-end and drove a 20-phase UAT quality campaign.',
+      'Led SQLi/XSS security remediation across 3 platforms and built TCMP (~70% faster certification).',
     ],
   },
   {
@@ -201,11 +214,14 @@ const fallbackExperience = [
     location: 'Remote',
     period: 'JAN 2023 — MAR 2025',
     highlights: [
-      'Collaborated closely with the UI/UX team to integrate design principles and user experience strategies, delivering visually appealing, user-friendly landing pages for WeQuickPay, goolvibes, and Cabby.',
-      'Collaborated with backend developers and UI designers to build admin pages for both WeQuickPay and Foodlify.',
-      'Integrated AOS.js for smooth, engaging animations and interactive landing page experiences.',
-      'Implemented semantic HTML to enhance SEO, making landing pages 70% more optimized for search engine visibility.',
-      'Implemented user interface enhancements based on feedback and performance metrics for continuous improvement and optimal user satisfaction.',
+      'Delivered responsive, AOS.js-animated landing pages for WeQuickPay, goolvibes, and Cabby in close UI/UX collaboration.',
+      'Built admin dashboards for WeQuickPay and Foodlify alongside backend and design teams.',
+      'Implemented semantic HTML to boost search engine visibility by 70% and refined UI from performance metrics.',
+    ],
+    highlightsMobile: [
+      'Delivered AOS.js-animated landing pages for WeQuickPay, goolvibes, and Cabby with UI/UX teams.',
+      'Built admin dashboards for WeQuickPay and Foodlify alongside backend developers.',
+      'Boosted SEO visibility by 70% with semantic HTML and refined UI from performance metrics.',
     ],
   },
 ]
@@ -272,6 +288,11 @@ function toggleTheme() {
   } catch (error) {
     // Storage can be unavailable in private or restricted contexts.
   }
+}
+
+function scrollToTop() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
 }
 
 function showToast({ type = 'success', message }) {
