@@ -1,0 +1,24 @@
+{
+  "name": "Sunusi Almustapha — Frontend & Fullstack Engineer",
+  "short_name": "Sunusi Almustapha",
+  "description": "Portfolio of Sunusi Almustapha, frontend and fullstack engineer building fast, structured web products with Vue, Angular, TypeScript, and Spring Boot.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
