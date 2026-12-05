@@ -1,6 +1,6 @@
 <template>
   <article
-    class="project-card flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-lg transition-[transform,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface"
+    class="project-card flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-md transition-[transform,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface md:p-gutter-lg"
   >
     <div class="flex flex-col gap-gutter-sm">
       <div class="flex items-center justify-between gap-gutter-sm">
@@ -14,7 +14,7 @@
         <h3 class="font-headline text-headline-md text-on-surface">{{ project.title }}</h3>
       </header>
 
-      <p class="text-pretty font-body text-body-md text-on-surface-variant">
+      <p class="text-pretty font-body text-body-sm text-on-surface-variant md:text-body-md">
         {{ project.description }}
       </p>
 
@@ -35,7 +35,7 @@
       ref="panel"
       class="accordion-panel hidden overflow-hidden border-t border-outline-variant"
     >
-      <div class="flex flex-col gap-gutter-sm pt-gutter-md">
+      <div class="flex flex-col gap-gutter-sm pt-gutter-sm md:pt-gutter-md">
         <div v-if="project.architecture">
           <p class="mb-1 font-label text-label-sm text-outline">ARCHITECTURE</p>
           <p class="font-body text-body-sm text-on-surface-variant">{{ project.architecture }}</p>
@@ -47,7 +47,7 @@
       </div>
     </div>
 
-    <footer class="flex items-center justify-between gap-gutter-md border-t border-outline-variant pt-gutter-md">
+    <footer class="flex items-center justify-between gap-gutter-md border-t border-outline-variant pt-gutter-sm md:pt-gutter-md">
       <button
         v-if="hasDetails"
         type="button"

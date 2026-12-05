@@ -3,7 +3,7 @@
     id="contact"
     class="mx-auto max-w-6xl border-t border-outline-variant px-5 py-section-sm md:px-gutter-xl md:py-section-lg"
   >
-    <div class="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
+    <div class="grid grid-cols-1 items-start gap-gutter-md md:gap-gutter-xl lg:grid-cols-12">
       <div class="flex flex-col gap-gutter-md lg:col-span-5" data-animate="fade-up">
         <h2 class="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
           Let's work together
@@ -23,7 +23,7 @@
       </div>
 
       <div
-        class="rounded-md border border-outline-variant bg-surface-lowest p-gutter-lg md:p-gutter-xl lg:col-span-7"
+        class="rounded-md border border-outline-variant bg-surface-lowest p-gutter-md md:p-gutter-xl lg:col-span-7"
         data-animate="fade-up"
       >
         <form class="flex flex-col gap-gutter-md" @submit.prevent="handleSubmit">
@@ -81,7 +81,7 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="ml-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-3 font-body text-label-lg text-on-primary transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              class="ml-0 inline-flex w-full items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-3 font-body text-label-lg text-on-primary transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto sm:w-auto"
             >
               <span>{{ isSubmitting ? 'Sending...' : 'Send message' }}</span>
             </button>

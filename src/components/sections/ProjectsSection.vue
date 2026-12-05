@@ -3,28 +3,31 @@
     id="projects"
     class="mx-auto max-w-6xl border-t border-outline-variant px-5 py-section-sm md:px-gutter-xl md:py-section-lg"
   >
-    <div class="mb-gutter-lg flex flex-col gap-gutter-md" data-animate="fade-up">
-      <div>
-        <h2 class="mb-1 font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
+    <div
+      class="mb-gutter-lg flex flex-col justify-between gap-gutter-md md:mb-gutter-xl md:flex-row md:items-end md:gap-gutter-lg"
+      data-animate="fade-up"
+    >
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
           Selected work
         </h2>
-        <p class="font-body text-body-sm text-on-surface-variant">{{ subtitle }}</p>
+        <p class="font-body text-body-sm text-on-surface-variant md:text-body-md">{{ subtitle }}</p>
       </div>
 
       <div
         role="group"
         aria-label="Filter projects by framework"
-        class="flex flex-wrap items-center gap-gutter-xs"
+        class="flex flex-wrap items-center gap-gutter-sm"
       >
         <button
           v-for="filter in filterOptions"
           :key="filter.value"
           type="button"
-          class="filter-btn inline-flex items-center rounded-full px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change"
+          class="filter-btn inline-flex items-center rounded-full px-gutter-md py-1.5 font-label text-label-md transition-colors duration-state-change ease-state-change md:py-2"
           :class="
             activeFilter === filter.value
               ? 'bg-primary text-on-primary'
-              : 'border border-outline-variant bg-surface-low text-on-surface-variant hover:bg-surface-container'
+              : 'border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
           "
           :aria-pressed="activeFilter === filter.value"
           @click="activeFilter = filter.value"
@@ -36,7 +39,7 @@
 
     <div
       ref="gridRef"
-      class="grid grid-cols-1 gap-gutter-md md:grid-cols-2"
+      class="grid grid-cols-1 items-start gap-gutter-md md:grid-cols-2 md:gap-gutter-lg lg:grid-cols-3"
       data-animate="stagger-grid"
     >
       <ProjectCard

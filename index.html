@@ -25,7 +25,40 @@
     </script>
   </head>
   <body>
+    <div
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading portfolio"
+      class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-surface px-5 text-on-surface"
+    >
+      <div class="flex w-full max-w-xs flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span
+              class="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-primary font-label text-label-md text-on-primary"
+            >
+              SA
+            </span>
+            <span class="font-headline text-title-md text-on-surface">Sunusi Almustapha</span>
+          </div>
+          <span id="preloader-percent" class="font-label text-label-sm text-on-surface-variant">
+            0%
+          </span>
+        </div>
+        <div class="h-0.5 w-full overflow-hidden rounded-full bg-surface-container">
+          <div id="preloader-bar" class="h-full w-full origin-left scale-x-0 bg-primary"></div>
+        </div>
+      </div>
+    </div>
+
     <div id="app"></div>
+    <script>
+      window.setTimeout(function () {
+        var preloader = document.getElementById('preloader')
+        if (preloader) preloader.style.display = 'none'
+      }, 3000)
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

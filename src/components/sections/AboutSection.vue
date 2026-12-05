@@ -3,8 +3,8 @@
     id="about"
     class="mx-auto max-w-6xl border-t border-outline-variant px-5 py-section-sm md:px-gutter-xl md:py-section-lg"
   >
-    <div class="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
-      <div class="flex flex-col gap-gutter-lg lg:col-span-7" data-animate="fade-up">
+    <div class="grid grid-cols-1 items-start gap-gutter-lg md:gap-gutter-xl lg:grid-cols-12">
+      <div class="flex flex-col gap-gutter-md lg:col-span-7 md:gap-gutter-lg" data-animate="fade-up">
         <h2 class="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
           About
         </h2>
@@ -21,22 +21,22 @@
         </div>
 
         <article
-          class="flex max-w-prose flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-low p-gutter-lg"
+          class="flex max-w-prose flex-col gap-gutter-xs rounded-md border border-outline-variant bg-surface-container-low p-gutter-md md:gap-gutter-sm md:p-gutter-lg"
         >
           <header class="flex items-center gap-gutter-sm">
             <AppIcon name="bot" :size="22" class="text-on-surface" />
             <h3 class="font-title text-title-lg text-on-surface">Agentic AI Coding Workflows</h3>
           </header>
           <p class="text-pretty font-body text-body-md text-on-surface-variant">
-            I structure repositories, specs, and component boundaries so AI coding agents can plan,
-            implement, and verify tasks reliably—enabling faster iteration and cleaner production
-            builds.
+            I structure repositories, formal remediation specs, and component boundaries so AI
+            coding agents can plan, implement, and verify tasks reliably—enabling faster iteration
+            and cleaner production builds.
           </p>
         </article>
       </div>
 
       <div
-        class="flex flex-col gap-gutter-lg rounded-md border border-outline-variant bg-surface-lowest p-gutter-lg lg:col-span-5"
+        class="flex flex-col gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-md lg:col-span-5 md:gap-gutter-lg md:p-gutter-lg"
         data-animate="fade-up"
       >
         <h3 class="font-headline text-headline-md text-on-surface">Tech stack</h3>
@@ -44,11 +44,11 @@
         <div class="flex flex-col gap-gutter-md">
           <div v-for="group in skillGroups" :key="group.label" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-outline">{{ group.label }}</span>
-            <div class="flex flex-wrap gap-gutter-xs">
+            <div class="flex flex-wrap gap-gutter-xs" data-animate="chip-group">
               <span
                 v-for="skill in group.items"
                 :key="skill"
-                class="rounded-sm bg-surface-low px-2.5 py-1 font-label text-label-md text-on-surface"
+                class="rounded-sm bg-surface-container-low px-2.5 py-1 font-label text-label-md text-on-surface"
               >
                 {{ skill }}
               </span>
@@ -76,32 +76,36 @@ const props = defineProps({
 })
 
 const fallbackBio = [
-  'Computer Science graduate from Ahmadu Bello University building fast, scalable interfaces with Vue and Angular.',
-  'I pair Tailwind CSS, Angular Material, and Supabase to ship real-time, data-heavy applications that simplify complex systems for everyday users.',
+  'Computer Science graduate from Ahmadu Bello University shipping full-stack government platforms and high-converting web products with Angular, Spring Boot, and Vue.js.',
+  'From owning end-to-end procurement and licensing modules (NSIA PVMS, NCC) and leading SQLi/XSS security remediation to crafting SEO-first landing pages and admin dashboards, I pair clean UI engineering with reliable backend architecture.',
 ]
 
 const fallbackSkills = [
-  { name: 'Vue.js', category: 'frontend' },
-  { name: 'Angular', category: 'frontend' },
-  { name: 'React', category: 'frontend' },
-  { name: 'Node.js', category: 'backend' },
-  { name: 'RxJS', category: 'frontend' },
-  { name: 'TypeScript', category: 'frontend' },
-  { name: 'JavaScript', category: 'frontend' },
-  { name: 'Tailwind CSS', category: 'frontend' },
-  { name: 'Angular Material', category: 'frontend' },
-  { name: 'SCSS', category: 'frontend' },
-  { name: 'Supabase', category: 'database' },
-  { name: 'PostgreSQL', category: 'database' },
-  { name: 'Pinia & Vuex', category: 'frontend' },
-  { name: 'Docker', category: 'devops' },
+  { name: 'Angular', category: 'frameworks' },
+  { name: 'Spring Boot', category: 'frameworks' },
+  { name: 'Vue.js', category: 'frameworks' },
+  { name: 'React', category: 'frameworks' },
+  { name: 'Node.js', category: 'frameworks' },
+  { name: 'RxJS', category: 'frameworks' },
+  { name: 'TypeScript', category: 'languages' },
+  { name: 'Java', category: 'languages' },
+  { name: 'JavaScript', category: 'languages' },
+  { name: 'Tailwind CSS', category: 'languages' },
+  { name: 'Angular Material', category: 'languages' },
+  { name: 'SCSS', category: 'languages' },
+  { name: 'AOS.js', category: 'languages' },
+  { name: 'PostgreSQL', category: 'infra' },
+  { name: 'Supabase', category: 'infra' },
+  { name: 'Security & Auth', category: 'infra' },
+  { name: 'E2E Testing', category: 'infra' },
+  { name: 'Pinia & Vuex', category: 'infra' },
+  { name: 'Docker', category: 'infra' },
 ]
 
 const groupLabels = [
-  { key: 'frontend', label: 'FRAMEWORKS & UI' },
-  { key: 'backend', label: 'BACKEND & APIS' },
-  { key: 'database', label: 'DATA, STATE & INFRA' },
-  { key: 'devops', label: 'INFRASTRUCTURE' },
+  { key: 'frameworks', label: 'FRAMEWORKS & RUNTIME' },
+  { key: 'languages', label: 'LANGUAGES & UI' },
+  { key: 'infra', label: 'DATA, SECURITY & INFRA' },
 ]
 
 const bioParagraphs = computed(() => {

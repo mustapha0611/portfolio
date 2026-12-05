@@ -40,6 +40,17 @@ export async function getSkills() {
   }`)
 }
 
+export async function getExperience() {
+  return await client.fetch(`*[_type == "experience"] | order(order asc) {
+    _id,
+    role,
+    company,
+    location,
+    period,
+    highlights
+  }`)
+}
+
 export async function getProfile() {
   return await client.fetch(`*[_type == "profile"][0] {
     name,
@@ -50,6 +61,7 @@ export async function getProfile() {
     tagline,
     heroBlurb,
     roles,
+    rolesLabel,
     creator,
     degree,
     year,

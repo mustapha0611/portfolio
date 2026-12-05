@@ -1,9 +1,9 @@
 <template>
   <footer class="border-t border-outline-variant bg-surface">
     <div
-      class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-gutter-md px-5 py-gutter-lg md:flex-row md:items-center md:px-gutter-xl"
+      class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-gutter-md px-5 py-gutter-xl md:flex-row md:items-center md:px-gutter-xl"
     >
-      <p class="font-label text-label-sm text-on-surface-variant">
+      <p class="font-body text-body-sm text-outline">
         © {{ year }} {{ name }}
       </p>
 

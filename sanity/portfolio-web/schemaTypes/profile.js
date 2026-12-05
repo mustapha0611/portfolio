@@ -46,6 +46,12 @@ export default {
       description: 'Rotating hero roles, e.g. Frontend Engineer, Tech Creator, AI Engineer.'
     },
     {
+      name: 'rolesLabel',
+      title: 'Roles Label',
+      type: 'string',
+      description: 'Compact label shown in the profile card, e.g. "Frontend, Fullstack, AI".'
+    },
+    {
       name: 'creator',
       title: 'Creator Focus',
       type: 'string'

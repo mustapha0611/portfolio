@@ -50,6 +50,24 @@ export function usePortfolioMotion(rootRef) {
           },
         })
       })
+
+      gsap.utils.toArray('[data-animate="chip-group"]').forEach((group) => {
+        const chips = group.querySelectorAll('span')
+        if (!chips.length) return
+
+        gsap.from(chips, {
+          y: 8,
+          duration: 0.32,
+          stagger: 0.025,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 92%',
+            once: true,
+          },
+        })
+      })
     }, rootRef.value)
   })
 

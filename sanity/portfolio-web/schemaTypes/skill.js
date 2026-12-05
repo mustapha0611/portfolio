@@ -15,10 +15,9 @@ export default {
       type: 'string',
       options: {
         list: [
-          { title: 'Frontend', value: 'frontend' },
-          { title: 'Backend', value: 'backend' },
-          { title: 'Database', value: 'database' },
-          { title: 'DevOps', value: 'devops' }
+          { title: 'Frameworks & Runtime', value: 'frameworks' },
+          { title: 'Languages & UI', value: 'languages' },
+          { title: 'Data, Security & Infra', value: 'infra' }
         ]
       }
     },

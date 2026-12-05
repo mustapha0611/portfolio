@@ -16,6 +16,7 @@
   --color-surface: var(--c-surface);
   --color-surface-lowest: var(--c-surface-lowest);
   --color-surface-low: var(--c-surface-low);
+  --color-surface-container-low: var(--c-surface-low);
   --color-surface-container: var(--c-surface-container);
   --color-surface-high: var(--c-surface-high);
   --color-on-surface: var(--c-on-surface);

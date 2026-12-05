@@ -5,6 +5,7 @@
     <main id="top" class="flex-1">
       <HeroSection :profile="profile" :roles="roles" />
       <ProjectsSection :projects="projects" />
+      <ExperienceSection :experience="experience" />
       <AboutSection :profile="profile" :skills="skills" />
       <ContactSection :profile="profile" @toast="showToast" />
     </main>
@@ -29,11 +30,13 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { getProfile, getProjects, getSkills } from './sanity'
+import gsap from 'gsap'
+import { getExperience, getProfile, getProjects, getSkills } from './sanity'
 import { usePortfolioMotion } from './composables/usePortfolioMotion'
 import SiteHeader from './components/sections/SiteHeader.vue'
 import HeroSection from './components/sections/HeroSection.vue'
 import ProjectsSection from './components/sections/ProjectsSection.vue'
+import ExperienceSection from './components/sections/ExperienceSection.vue'
 import AboutSection from './components/sections/AboutSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 import SiteFooter from './components/sections/SiteFooter.vue'
@@ -42,6 +45,7 @@ const rootRef = ref(null)
 const isDark = ref(false)
 const projects = ref([])
 const skills = ref([])
+const experience = ref([])
 const profile = ref(null)
 const toast = ref({ show: false, message: '', type: 'success' })
 
@@ -175,15 +179,47 @@ const fallbackProjects = [
   },
 ].map(enrichProject)
 
+const fallbackExperience = [
+  {
+    _id: 'encentral-solutions',
+    role: 'Software Engineer',
+    company: 'Encentral Solutions',
+    location: 'Remote',
+    period: 'AUG 2025 — PRESENT',
+    highlights: [
+      'Built and shipped full-stack features (Angular + Spring Boot) across 5 production government platforms — NSIA PVMS, NSIA Procurement, NCC Procurement, NCC Licensing, and Tamsy — delivering 220+ commits over 8 months.',
+      'Owned core modules end-to-end on NSIA PVMS: financial bid password submission, evaluation sheet versioning with step reordering, performance evaluation lifecycle, and corporate vendor onboarding — including database migrations, permission checks, and end-to-end test coverage.',
+      'Led security remediation across 3 platforms (NCC Procurement, NCC Licensing, Tamsy): eliminated SQL-injection and XSS risks, hardened authentication/session handling, and externalized secrets to environment configuration in formal remediation specs.',
+      'Drove post-launch quality on NSIA PVMS through a 20-phase UAT bug-fix campaign and shipped reusable UI components (date-range picker, multi-line comment system) adopted across the NSIA platforms.',
+      'Built the frontend of TCMP, a full-stack training and certification platform serving 10+ interns per cohort, reducing manual certification workflows by ~70% and improving turnaround time.',
+    ],
+  },
+  {
+    _id: 'qt-solution-services',
+    role: 'Frontend Developer',
+    company: 'Qt solution services',
+    location: 'Remote',
+    period: 'JAN 2023 — MAR 2025',
+    highlights: [
+      'Collaborated closely with the UI/UX team to integrate design principles and user experience strategies, delivering visually appealing, user-friendly landing pages for WeQuickPay, goolvibes, and Cabby.',
+      'Collaborated with backend developers and UI designers to build admin pages for both WeQuickPay and Foodlify.',
+      'Integrated AOS.js for smooth, engaging animations and interactive landing page experiences.',
+      'Implemented semantic HTML to enhance SEO, making landing pages 70% more optimized for search engine visibility.',
+      'Implemented user interface enhancements based on feedback and performance metrics for continuous improvement and optimal user satisfaction.',
+    ],
+  },
+]
+
 const fallbackProfile = {
   name: 'Sunusi Almustapha',
   title: 'Frontend Engineer',
   tagline: 'shipping fast, structured web products.',
   heroBlurb:
     "I'm Sunusi Almustapha — building end-to-end interfaces, fullstack systems, and agentic AI workflows while creating technical content for developers.",
-  bio: 'Computer Science graduate from Ahmadu Bello University building fast, scalable interfaces with Vue and Angular.\n\nI pair Tailwind CSS, Angular Material, and Supabase to ship real-time, data-heavy applications that simplify complex systems for everyday users.',
+  bio: 'Computer Science graduate from Ahmadu Bello University shipping full-stack government platforms and high-converting web products with Angular, Spring Boot, and Vue.js.\n\nFrom owning end-to-end procurement and licensing modules (NSIA PVMS, NCC) and leading SQLi/XSS security remediation to crafting SEO-first landing pages and admin dashboards, I pair clean UI engineering with reliable backend architecture.',
   email: 'mustaphasunusi5@gmail.com',
   roles: ['Frontend Engineer', 'Tech Creator', 'AI Engineer', 'Fullstack Developer'],
+  rolesLabel: 'Frontend, Fullstack, AI',
   creator: 'Tech Content & Workflows',
   degree: 'B.Sc. Computer Science',
   year: '2026',
@@ -195,21 +231,33 @@ const fallbackProfile = {
 }
 
 const fallbackSkills = [
-  { _id: 'vue', name: 'Vue.js', category: 'frontend' },
-  { _id: 'angular', name: 'Angular', category: 'frontend' },
-  { _id: 'react', name: 'React', category: 'frontend' },
-  { _id: 'node', name: 'Node.js', category: 'backend' },
-  { _id: 'rxjs', name: 'RxJS', category: 'frontend' },
-  { _id: 'ts', name: 'TypeScript', category: 'frontend' },
-  { _id: 'js', name: 'JavaScript', category: 'frontend' },
-  { _id: 'tailwind', name: 'Tailwind CSS', category: 'frontend' },
-  { _id: 'material', name: 'Angular Material', category: 'frontend' },
-  { _id: 'scss', name: 'SCSS', category: 'frontend' },
-  { _id: 'supabase', name: 'Supabase', category: 'database' },
-  { _id: 'postgres', name: 'PostgreSQL', category: 'database' },
-  { _id: 'pinia', name: 'Pinia & Vuex', category: 'frontend' },
-  { _id: 'docker', name: 'Docker', category: 'devops' },
+  { _id: 'angular', name: 'Angular', category: 'frameworks' },
+  { _id: 'spring', name: 'Spring Boot', category: 'frameworks' },
+  { _id: 'vue', name: 'Vue.js', category: 'frameworks' },
+  { _id: 'react', name: 'React', category: 'frameworks' },
+  { _id: 'node', name: 'Node.js', category: 'frameworks' },
+  { _id: 'rxjs', name: 'RxJS', category: 'frameworks' },
+  { _id: 'ts', name: 'TypeScript', category: 'languages' },
+  { _id: 'java', name: 'Java', category: 'languages' },
+  { _id: 'js', name: 'JavaScript', category: 'languages' },
+  { _id: 'tailwind', name: 'Tailwind CSS', category: 'languages' },
+  { _id: 'material', name: 'Angular Material', category: 'languages' },
+  { _id: 'scss', name: 'SCSS', category: 'languages' },
+  { _id: 'aos', name: 'AOS.js', category: 'languages' },
+  { _id: 'postgres', name: 'PostgreSQL', category: 'infra' },
+  { _id: 'supabase', name: 'Supabase', category: 'infra' },
+  { _id: 'security', name: 'Security & Auth', category: 'infra' },
+  { _id: 'e2e', name: 'E2E Testing', category: 'infra' },
+  { _id: 'pinia', name: 'Pinia & Vuex', category: 'infra' },
+  { _id: 'docker', name: 'Docker', category: 'infra' },
 ]
+
+// Render editorial fallbacks immediately, then swap in Sanity content when it
+// arrives so the page never flashes empty sections on a slow connection.
+projects.value = fallbackProjects
+skills.value = fallbackSkills
+experience.value = fallbackExperience
+profile.value = fallbackProfile
 
 function applyTheme() {
   document.documentElement.dataset.theme = isDark.value ? 'dark' : 'light'
@@ -236,10 +284,11 @@ function showToast({ type = 'success', message }) {
 }
 
 async function loadData() {
-  const [projectsResult, skillsResult, profileResult] = await Promise.allSettled([
+  const [projectsResult, skillsResult, profileResult, experienceResult] = await Promise.allSettled([
     getProjects(),
     getSkills(),
     getProfile(),
+    getExperience(),
   ])
 
   projects.value =
@@ -256,6 +305,49 @@ async function loadData() {
     profileResult.status === 'fulfilled' && profileResult.value
       ? profileResult.value
       : fallbackProfile
+
+  experience.value =
+    experienceResult.status === 'fulfilled' && experienceResult.value?.length
+      ? experienceResult.value
+      : fallbackExperience
+}
+
+function runPreloader() {
+  const preloader = document.getElementById('preloader')
+  if (!preloader) return
+
+  const bar = document.getElementById('preloader-bar')
+  const percent = document.getElementById('preloader-percent')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const finish = () => {
+    preloader.style.display = 'none'
+    preloader.remove()
+  }
+
+  if (reducedMotion || !bar || !percent) {
+    finish()
+    return
+  }
+
+  const counter = { value: 0 }
+
+  gsap
+    .timeline({ onComplete: finish })
+    .to(bar, { scaleX: 1, duration: 0.55, ease: 'power2.out' }, 0)
+    .to(
+      counter,
+      {
+        value: 100,
+        duration: 0.55,
+        ease: 'power2.out',
+        onUpdate: () => {
+          percent.textContent = `${Math.round(counter.value)}%`
+        },
+      },
+      0,
+    )
+    .to(preloader, { yPercent: -100, duration: 0.4, ease: 'power3.inOut' }, '+=0.1')
 }
 
 onMounted(() => {
@@ -265,6 +357,7 @@ onMounted(() => {
   isDark.value = stored ? stored === 'dark' : prefersDark
   applyTheme()
 
+  runPreloader()
   loadData()
 })
 

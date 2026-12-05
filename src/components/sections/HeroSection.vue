@@ -2,7 +2,7 @@
   <section
     class="mx-auto max-w-6xl px-5 pb-section-sm pt-section-sm md:px-gutter-xl md:pb-section-lg md:pt-section-lg"
   >
-    <div class="grid grid-cols-1 items-end gap-gutter-xl lg:grid-cols-12">
+    <div class="grid grid-cols-1 items-end gap-gutter-md md:gap-gutter-xl lg:grid-cols-12">
       <div
         class="flex flex-col items-start gap-gutter-lg lg:col-span-8"
         data-animate="hero-reveal"
@@ -41,13 +41,13 @@
         class="flex w-full flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-lowest lg:col-span-4"
         data-animate="hero-reveal"
       >
-        <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm p-gutter-md md:gap-gutter-md md:p-gutter-lg">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
             <span class="font-label text-label-sm text-outline">PROFILE</span>
             <span class="font-label text-label-sm text-on-surface">{{ year }}</span>
           </div>
 
-          <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm">
             <div class="flex items-baseline justify-between gap-gutter-md">
               <span class="font-label text-label-sm text-outline">ROLES</span>
               <span class="text-right font-body text-body-sm text-on-surface">{{ rolesLabel }}</span>
@@ -123,7 +123,9 @@ const heroBlurb = computed(
 const year = computed(() => props.profile?.year || '2026')
 const creator = computed(() => props.profile?.creator || 'Tech Content & Workflows')
 const degree = computed(() => props.profile?.degree || 'B.Sc. Computer Science')
-const rolesLabel = computed(() => props.profile?.roles?.join(', ') || 'Frontend, Fullstack, AI')
+const rolesLabel = computed(
+  () => props.profile?.rolesLabel || 'Frontend, Fullstack, AI',
+)
 
 const marqueeRoles = computed(() => {
   const source = heroRoles.value.length ? heroRoles.value : fallbackRoles
