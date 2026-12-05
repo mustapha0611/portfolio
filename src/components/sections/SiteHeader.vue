@@ -89,7 +89,7 @@
         aria-label="Mobile navigation"
         :aria-hidden="!mobileOpen"
         :inert="!mobileOpen"
-        class="fixed inset-0 z-40 flex h-full w-full flex-col justify-between bg-surface/75 px-5 py-gutter-md text-on-surface backdrop-blur-xl transition-transform duration-300 ease-out md:hidden"
+        class="fixed inset-0 z-40 flex h-full w-full flex-col justify-between bg-surface/60 px-5 py-gutter-md text-on-surface backdrop-blur-lg transition-transform duration-300 ease-out md:hidden"
         :class="mobileOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'"
       >
         <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">

@@ -5,9 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 /**
- * Shared page-level motion: hero reveal, profile marquee, and scroll-triggered
- * fade-ups. Project grids and accordions own their animations because they are
- * created/filtered after this runs.
+ * Shared page-level motion: hero reveal, profile marquee, section headings,
+ * fade-ups, about prose, tech-stack chips, and the contact form. Data-driven
+ * blocks (project grid, experience cards) own their animations so they can be
+ * replayed after Sanity content swaps in.
  */
 export function usePortfolioMotion(rootRef) {
   const reducedMotion = ref(false)
@@ -20,7 +21,7 @@ export function usePortfolioMotion(rootRef) {
 
     ctx = gsap.context(() => {
       gsap.from('[data-animate="hero-reveal"]', {
-        y: 14,
+        y: 16,
         duration: 0.55,
         stagger: 0.08,
         ease: 'power3.out',
@@ -37,16 +38,50 @@ export function usePortfolioMotion(rootRef) {
         })
       }
 
+      rootRef.value.querySelectorAll('main section h2').forEach((heading) => {
+        gsap.from(heading, {
+          x: -14,
+          y: 8,
+          duration: 0.45,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
+          },
+        })
+      })
+
       gsap.utils.toArray('[data-animate="fade-up"]').forEach((element) => {
         gsap.from(element, {
-          y: 16,
-          duration: 0.45,
+          y: 18,
+          duration: 0.48,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: element,
             start: 'top 90%',
-            once: true,
+            toggleActions: 'play none none reverse',
+          },
+        })
+      })
+
+      rootRef.value.querySelectorAll('#about .max-w-prose').forEach((group) => {
+        const items = group.querySelectorAll('li, p')
+        if (!items.length) return
+
+        gsap.from(items, {
+          x: -8,
+          y: 8,
+          duration: 0.4,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 88%',
+            toggleActions: 'play none none reverse',
           },
         })
       })
@@ -56,18 +91,35 @@ export function usePortfolioMotion(rootRef) {
         if (!chips.length) return
 
         gsap.from(chips, {
-          y: 8,
-          duration: 0.32,
+          y: 10,
+          scale: 0.94,
+          duration: 0.34,
           stagger: 0.025,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: group,
-            start: 'top 92%',
-            once: true,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
           },
         })
       })
+
+      const contactItems = rootRef.value.querySelectorAll('#contact-form label, #contact-form button')
+      if (contactItems.length) {
+        gsap.from(contactItems, {
+          y: 14,
+          duration: 0.4,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#contact-form',
+            start: 'top 90%',
+            toggleActions: 'play none none reverse',
+          },
+        })
+      }
     }, rootRef.value)
   })
 

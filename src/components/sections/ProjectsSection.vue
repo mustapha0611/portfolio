@@ -145,10 +145,11 @@ watch(
     if (!cards.length) return
 
     gsap.from(cards, {
-      y: 16,
-      duration: 0.45,
-      stagger: 0.06,
-      ease: 'power2.out',
+      y: 22,
+      scale: 0.97,
+      duration: 0.5,
+      stagger: 0.08,
+      ease: 'power3.out',
       clearProps: 'transform',
       scrollTrigger: {
         trigger: gridRef.value,

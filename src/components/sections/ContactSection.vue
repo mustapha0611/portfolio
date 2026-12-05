@@ -26,7 +26,7 @@
         class="rounded-md border border-outline-variant bg-surface-lowest p-gutter-md md:p-gutter-xl lg:col-span-7"
         data-animate="fade-up"
       >
-        <form class="flex flex-col gap-gutter-md" @submit.prevent="handleSubmit">
+        <form id="contact-form" class="flex flex-col gap-gutter-md" @submit.prevent="handleSubmit">
           <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-on-surface">Name</span>
