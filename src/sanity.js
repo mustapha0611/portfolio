@@ -20,6 +20,7 @@ export async function getProjects() {
   return await client.fetch(`*[_type == "project"] | order(order asc) {
     _id,
     title,
+    "slug": slug.current,
     description,
     category,
     indexLabel,

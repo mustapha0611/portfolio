@@ -96,7 +96,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import gsap from 'gsap'
 import AppIcon from './AppIcon.vue'
-import { slugify } from '../utils/slug'
+import { projectSlug } from '../utils/slug'
 
 const props = defineProps({
   project: {
@@ -128,7 +128,7 @@ const panelId = computed(
   () => `project-details-${props.project._id || props.index}`,
 )
 
-const caseStudyHref = computed(() => `/projects/${slugify(props.project.title)}`)
+const caseStudyHref = computed(() => `/projects/${projectSlug(props.project)}`)
 
 function toggleDetails() {
   const el = panel.value

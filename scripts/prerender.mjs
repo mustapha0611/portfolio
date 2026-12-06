@@ -11,7 +11,7 @@
 import { createClient } from '@sanity/client'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { slugify } from '../src/utils/slug.js'
+import { projectSlug } from '../src/utils/slug.js'
 
 const dist = resolve(process.cwd(), 'dist')
 const siteUrl = 'https://dev-musteey.com.ng'
@@ -31,7 +31,7 @@ const queries = {
     rolesLabel, creator, degree, year, contactBlurb
   }`,
   projects: `*[_type == "project"] | order(order asc) {
-    _id, title, description, category, indexLabel, architecture, focus,
+    _id, title, "slug": slug.current, description, category, indexLabel, architecture, focus,
     "tags": tags[]->name, link, github
   }`,
   experience: `*[_type == "experience"] | order(order asc) {
@@ -210,7 +210,7 @@ function projectList(projects) {
 
       return `<li>
         <article>
-          <h3><a href="/projects/${slugify(project.title)}">${esc(project.title)}</a></h3>
+          <h3><a href="/projects/${projectSlug(project)}">${esc(project.title)}</a></h3>
           <p>${esc(project.description)}</p>
           <p>Category: ${esc(project.category || 'Project')}</p>
           ${tags}
@@ -344,7 +344,7 @@ function truncate(value, max) {
 const jsonLd = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
 
 function buildCaseStudyPage(project, allProjects, { cssHref, themeScript, profile }) {
-  const slug = slugify(project.title)
+  const slug = projectSlug(project)
   const canonical = `${siteUrl}/projects/${slug}`
   const title = `${project.title} — Case study | Sunusi Almustapha`
   const description = truncate(
@@ -356,11 +356,11 @@ function buildCaseStudyPage(project, allProjects, { cssHref, themeScript, profil
   const live = safeUrl(project.link)
   const code = safeUrl(project.github)
 
-  const index = allProjects.findIndex((item) => slugify(item.title) === slug)
+  const index = allProjects.findIndex((item) => projectSlug(item) === slug)
   const related = []
   for (let offset = 1; offset < allProjects.length && related.length < 3; offset += 1) {
     const item = allProjects[((index >= 0 ? index : 0) + offset) % allProjects.length]
-    if (item && slugify(item.title) !== slug) related.push(item)
+    if (item && projectSlug(item) !== slug) related.push(item)
   }
 
   const actions = [
@@ -377,7 +377,7 @@ function buildCaseStudyPage(project, allProjects, { cssHref, themeScript, profil
   const relatedList = related
     .map(
       (item) => `<li>
-        <a href="/projects/${slugify(item.title)}">
+        <a href="/projects/${projectSlug(item)}">
           <strong>${esc(item.title)}</strong>
           <span>${esc(truncate(item.description, 120))}</span>
         </a>
@@ -758,7 +758,7 @@ async function main() {
   await mkdir(projectsDir, { recursive: true })
   const generated = []
   for (const project of content.projects) {
-    const slug = slugify(project.title)
+    const slug = projectSlug(project)
     if (!slug) continue
     const page = buildCaseStudyPage(project, content.projects, {
       cssHref,
@@ -790,6 +790,42 @@ ${urls
 </urlset>
 `
   await writeFile(resolve(dist, 'sitemap.xml'), sitemap, 'utf8')
+
+  // Machine-readable summary for AI crawlers and agents (llms.txt convention).
+  const socialLines = Object.entries(content.profile.socials || {})
+    .filter(([, url]) => /^https?:\/\//i.test(String(url)))
+    .map(([key, url]) => `- ${key}: ${url}`)
+    .join('\n')
+  const llms = `# ${content.profile.name} — Frontend & Fullstack Engineer
+
+> ${truncate(content.profile.heroBlurb || content.profile.bio, 320)}
+
+## Profile
+- Name: ${content.profile.name}
+- Roles: ${(content.profile.roles || []).join(', ')}
+- Email: ${content.profile.email}
+- Education: ${content.profile.degree || 'B.Sc. Computer Science'} — Ahmadu Bello University
+- Location: Nigeria (open to remote roles)
+${socialLines}
+
+## Selected work
+${content.projects
+  .map(
+    (project) =>
+      `- [${project.title}](${siteUrl}/projects/${projectSlug(project)}): ${truncate(project.description, 170)}`,
+  )
+  .join('\n')}
+
+## Experience
+${content.experience
+  .map((item) => `- ${item.role} at ${item.company} (${item.period})`)
+  .join('\n')}
+
+## Pages
+- [Home](${siteUrl}/): portfolio, projects, experience, about, and contact.
+- [Sitemap](${siteUrl}/sitemap.xml): every indexable URL.
+`
+  await writeFile(resolve(dist, 'llms.txt'), llms, 'utf8')
 
   const source = profileData ? 'Sanity' : 'fallback'
   console.log(

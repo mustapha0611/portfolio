@@ -10,6 +10,17 @@ export default {
       validation: Rule => Rule.required()
     },
     {
+      name: 'slug',
+      title: 'URL Slug',
+      type: 'slug',
+      description:
+        'Used for the case-study URL: /projects/<slug>. Leave empty to derive it from the title.',
+      options: {
+        source: 'title',
+        maxLength: 96
+      }
+    },
+    {
       name: 'description',
       title: 'Description',
       type: 'text',

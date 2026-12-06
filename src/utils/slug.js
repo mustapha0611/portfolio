@@ -10,3 +10,14 @@ export function slugify(value) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
+
+/**
+ * Prefer a stable, editor-managed Sanity slug (`slug.current`), and fall back
+ * to the project title so builds keep working before the Studio schema change
+ * is deployed.
+ */
+export function projectSlug(project) {
+  const raw = project?.slug
+  const value = typeof raw === 'string' ? raw : raw?.current
+  return slugify(value) || slugify(project?.title)
+}
