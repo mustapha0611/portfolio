@@ -6,6 +6,12 @@
 # so no SPA rewrite is needed. Unknown paths get a real 404 (see public/404.html)
 # instead of a 200 soft-404, which is better for search engines.
 
+# Serve generated case studies at clean URLs even if Netlify pretty URLs are off.
+[[redirects]]
+  from = "/projects/:slug"
+  to = "/projects/:slug.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

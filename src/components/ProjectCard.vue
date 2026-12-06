@@ -11,7 +11,9 @@
       </div>
 
       <header>
-        <h3 class="font-headline text-headline-md text-on-surface">{{ project.title }}</h3>
+        <h3 class="font-headline text-headline-md text-on-surface">
+          <a :href="caseStudyHref" class="hover:underline">{{ project.title }}</a>
+        </h3>
       </header>
 
       <p class="text-pretty font-body text-body-sm text-on-surface-variant md:text-body-md">
@@ -94,6 +96,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import gsap from 'gsap'
 import AppIcon from './AppIcon.vue'
+import { slugify } from '../utils/slug'
 
 const props = defineProps({
   project: {
@@ -124,6 +127,8 @@ const hasDetails = computed(() => Boolean(props.project.architecture || props.pr
 const panelId = computed(
   () => `project-details-${props.project._id || props.index}`,
 )
+
+const caseStudyHref = computed(() => `/projects/${slugify(props.project.title)}`)
 
 function toggleDetails() {
   const el = panel.value

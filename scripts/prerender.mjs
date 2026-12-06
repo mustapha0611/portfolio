@@ -9,10 +9,12 @@
  * Runs automatically after `vite build` (see package.json).
  */
 import { createClient } from '@sanity/client'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { slugify } from '../src/utils/slug.js'
 
 const dist = resolve(process.cwd(), 'dist')
+const siteUrl = 'https://dev-musteey.com.ng'
 const projectId = process.env.VITE_SANITY_PROJECT_ID || '1yypocpy'
 const dataset = process.env.VITE_SANITY_DATASET || 'production'
 
@@ -208,7 +210,7 @@ function projectList(projects) {
 
       return `<li>
         <article>
-          <h3>${esc(project.title)}</h3>
+          <h3><a href="/projects/${slugify(project.title)}">${esc(project.title)}</a></h3>
           <p>${esc(project.description)}</p>
           <p>Category: ${esc(project.category || 'Project')}</p>
           ${tags}
@@ -332,6 +334,391 @@ function buildShell({ profile, projects, experience, skills }) {
   `.trim()
 }
 
+function truncate(value, max) {
+  const text = String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`
+}
+
+const jsonLd = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
+
+function buildCaseStudyPage(project, allProjects, { cssHref, themeScript, profile }) {
+  const slug = slugify(project.title)
+  const canonical = `${siteUrl}/projects/${slug}`
+  const title = `${project.title} — Case study | Sunusi Almustapha`
+  const description = truncate(
+    project.description || `A case study of ${project.title} by Sunusi Almustapha.`,
+    155,
+  )
+  const category = project.category || 'Project'
+  const tags = Array.isArray(project.tags) ? project.tags : []
+  const live = safeUrl(project.link)
+  const code = safeUrl(project.github)
+
+  const index = allProjects.findIndex((item) => slugify(item.title) === slug)
+  const related = []
+  for (let offset = 1; offset < allProjects.length && related.length < 3; offset += 1) {
+    const item = allProjects[((index >= 0 ? index : 0) + offset) % allProjects.length]
+    if (item && slugify(item.title) !== slug) related.push(item)
+  }
+
+  const actions = [
+    live ? `<a class="primary" href="${live}">View live project</a>` : '',
+    code ? `<a class="secondary" href="${code}">View source</a>` : '',
+  ]
+    .filter(Boolean)
+    .join('')
+
+  const chips = tags.length
+    ? `<ul class="chips">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>`
+    : ''
+
+  const relatedList = related
+    .map(
+      (item) => `<li>
+        <a href="/projects/${slugify(item.title)}">
+          <strong>${esc(item.title)}</strong>
+          <span>${esc(truncate(item.description, 120))}</span>
+        </a>
+      </li>`,
+    )
+    .join('')
+
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${canonical}#work`,
+        name: project.title,
+        description: project.description || description,
+        url: canonical,
+        image: `${siteUrl}/og-image.png`,
+        keywords: tags.join(', '),
+        genre: category,
+        creator: {
+          '@type': 'Person',
+          name: profile.name || 'Sunusi Almustapha',
+          url: `${siteUrl}/`,
+        },
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'Sunusi Almustapha — Portfolio',
+          url: `${siteUrl}/`,
+        },
+        ...(live ? { sameAs: project.link } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${siteUrl}/#projects` },
+          { '@type': 'ListItem', position: 3, name: project.title, item: canonical },
+        ],
+      },
+    ],
+  }
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}" />
+    <meta name="author" content="Sunusi Almustapha" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="${canonical}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    ${cssHref ? `<link rel="stylesheet" href="${esc(cssHref)}" />` : ''}
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sunusi Almustapha" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:image" content="${siteUrl}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(project.title)} case study by Sunusi Almustapha" />
+    <meta property="article:section" content="${esc(category)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${siteUrl}/og-image.png" />
+    <meta name="twitter:creator" content="@mustaphams007" />
+
+    ${themeScript}
+    <script type="application/ld+json">${jsonLd(data)}</script>
+    <style>
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--c-surface);
+        color: var(--c-on-surface);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .wrap {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .site-header { border-bottom: 1px solid var(--c-outline-variant); }
+      .site-header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .monogram {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: var(--c-primary);
+        color: var(--c-on-primary);
+        font-family: var(--font-label);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+      }
+      .site-nav { display: flex; gap: 20px; }
+      .site-nav a {
+        font-family: var(--font-label);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--c-on-surface-variant);
+      }
+      .site-nav a:hover { color: var(--c-on-surface); }
+      main.wrap { padding-top: 48px; padding-bottom: 64px; }
+      .crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: var(--font-label);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--c-outline);
+      }
+      .crumbs a { color: var(--c-on-surface-variant); text-decoration: none; }
+      .crumbs a:hover { color: var(--c-on-surface); text-decoration: underline; }
+      .kicker {
+        margin-top: 40px;
+        font-family: var(--font-label);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--c-on-surface-variant);
+      }
+      h1 {
+        margin: 12px 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(40px, 8vw, 76px);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      .lead {
+        margin-top: 20px;
+        max-width: 62ch;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--c-on-surface-variant);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .actions a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .actions a.primary { background: var(--c-primary); color: var(--c-on-primary); }
+      .actions a.secondary { border: 1px solid var(--c-outline-variant); color: var(--c-on-surface); }
+      .actions a:hover { opacity: 0.88; }
+      section { margin-top: 56px; }
+      h2 {
+        margin: 0 0 16px;
+        font-family: var(--font-headline);
+        font-size: 28px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+      }
+      section p {
+        margin: 0 0 14px;
+        max-width: 68ch;
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--c-on-surface-variant);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        padding: 6px 12px;
+        border: 1px solid var(--c-outline-variant);
+        border-radius: 4px;
+        background: var(--c-surface-lowest);
+        font-family: var(--font-label);
+        font-size: 12px;
+        color: var(--c-on-surface);
+      }
+      .cta {
+        padding: 28px;
+        border: 1px solid var(--c-outline-variant);
+        border-radius: 8px;
+        background: var(--c-surface-lowest);
+      }
+      .cta p { margin-bottom: 20px; }
+      .cta .actions { margin-top: 0; }
+      .more {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .more a {
+        display: block;
+        padding: 20px;
+        border: 1px solid var(--c-outline-variant);
+        border-radius: 8px;
+        background: var(--c-surface-lowest);
+        text-decoration: none;
+        transition: border-color 150ms ease;
+      }
+      .more a:hover { border-color: var(--c-on-surface); }
+      .more strong {
+        display: block;
+        font-family: var(--font-headline);
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .more span {
+        display: block;
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--c-on-surface-variant);
+      }
+      .site-footer { border-top: 1px solid var(--c-outline-variant); }
+      .site-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+        font-size: 13px;
+        color: var(--c-outline);
+      }
+      .site-footer a { color: var(--c-on-surface-variant); text-decoration: none; }
+      .site-footer a:hover { text-decoration: underline; }
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        padding: 12px 16px;
+        background: var(--c-primary);
+        color: var(--c-on-primary);
+        z-index: 10;
+      }
+      .skip:focus { left: 12px; top: 12px; }
+      @media (max-width: 640px) {
+        .site-nav { display: none; }
+        main.wrap { padding-top: 32px; }
+        h1 { font-size: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><span class="monogram">SA</span><span>Sunusi Almustapha</span></a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/#projects">All projects</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/#projects">Projects</a><span>/</span><span aria-current="page">${esc(project.title)}</span>
+      </nav>
+      <p class="kicker">${esc(category)} · Case study</p>
+      <h1>${esc(project.title)}</h1>
+      <p class="lead">${esc(project.description || '')}</p>
+      ${actions ? `<div class="actions">${actions}</div>` : ''}
+
+      <section>
+        <h2>Overview</h2>
+        <p>${esc(project.title)} is part of my selected work. Below is a short breakdown of the problem it solves, how it is built, and the product decisions that shaped it.</p>
+      </section>
+
+      ${project.architecture ? `<section><h2>Architecture</h2><p>${esc(project.architecture)}</p></section>` : ''}
+      ${project.focus ? `<section><h2>Focus</h2><p>${esc(project.focus)}</p></section>` : ''}
+      ${chips ? `<section><h2>Stack</h2>${chips}</section>` : ''}
+
+      <section class="cta">
+        <h2>Need a frontend engineer?</h2>
+        <p>I build fast, structured web products with Vue, Angular, TypeScript, and Spring Boot. If you are hiring or scoping a project, let's talk.</p>
+        <div class="actions">
+          <a class="primary" href="/#contact">Start a conversation</a>
+          <a class="secondary" href="mailto:${esc(profile.email || 'mustaphasunusi5@gmail.com')}">Email me</a>
+        </div>
+      </section>
+
+      ${relatedList ? `<section><h2>More case studies</h2><ul class="more">${relatedList}</ul></section>` : ''}
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© ${esc(profile.year || new Date().getFullYear())} Sunusi Almustapha. Frontend &amp; fullstack engineer.</p>
+        <p><a href="/">Back to the portfolio</a></p>
+      </div>
+    </footer>
+  </body>
+</html>`
+}
+
 async function main() {
   const [profileData, projectsData, experienceData, skillsData] = await Promise.all([
     load('profile'),
@@ -356,26 +743,57 @@ async function main() {
     return
   }
 
+  const cssHref =
+    /<link[^>]+rel="stylesheet"[^>]*href="([^"]+)"/.exec(html)?.[1] || ''
+  const themeScript =
+    /<script>\s*;\(function \(\) \{[\s\S]*?<\/script>/.exec(html)?.[0] ||
+    `<script>try{var s=localStorage.getItem('portfolio-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>`
+
   const shell = buildShell(content)
   await writeFile(indexPath, html.replace(marker, `<div id="app">${shell}</div>`), 'utf8')
 
-  // Keep the sitemap fresh on every build.
-  const today = new Date().toISOString().slice(0, 10)
-  try {
-    const sitemapPath = resolve(dist, 'sitemap.xml')
-    const xml = await readFile(sitemapPath, 'utf8')
-    await writeFile(
-      sitemapPath,
-      xml.replace(/<lastmod>.*?<\/lastmod>/, `<lastmod>${today}</lastmod>`),
-      'utf8',
-    )
-  } catch (error) {
-    console.warn(`[prerender] sitemap update skipped: ${error.message}`)
+  // Generate a static, indexable case-study page per project. Netlify serves
+  // /projects/<slug> from /projects/<slug>.html via pretty URLs.
+  const projectsDir = resolve(dist, 'projects')
+  await mkdir(projectsDir, { recursive: true })
+  const generated = []
+  for (const project of content.projects) {
+    const slug = slugify(project.title)
+    if (!slug) continue
+    const page = buildCaseStudyPage(project, content.projects, {
+      cssHref,
+      themeScript,
+      profile: content.profile,
+    })
+    await writeFile(resolve(projectsDir, `${slug}.html`), page, 'utf8')
+    generated.push(slug)
   }
+
+  // Regenerate the sitemap from the same project list so it never drifts.
+  const today = new Date().toISOString().slice(0, 10)
+  const urls = [
+    { loc: `${siteUrl}/`, priority: '1.0' },
+    ...generated.map((slug) => ({ loc: `${siteUrl}/projects/${slug}`, priority: '0.8' })),
+  ]
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (entry) => `  <url>
+    <loc>${entry.loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${entry.priority}</priority>
+  </url>`,
+  )
+  .join('\n')}
+</urlset>
+`
+  await writeFile(resolve(dist, 'sitemap.xml'), sitemap, 'utf8')
 
   const source = profileData ? 'Sanity' : 'fallback'
   console.log(
-    `[prerender] injected ${content.projects.length} projects, ${content.experience.length} roles, ${content.skills.length} skills from ${source}; sitemap lastmod ${today}`,
+    `[prerender] injected ${content.projects.length} projects, ${content.experience.length} roles, ${content.skills.length} skills from ${source}; generated ${generated.length} case studies; sitemap lastmod ${today}`,
   )
 }
 
