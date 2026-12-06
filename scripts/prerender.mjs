@@ -15,6 +15,7 @@ import { projectSlug } from '../src/utils/slug.js'
 
 const dist = resolve(process.cwd(), 'dist')
 const siteUrl = 'https://dev-musteey.com.ng'
+const siteRole = 'Frontend, Fullstack & AI Engineer'
 const projectId = process.env.VITE_SANITY_PROJECT_ID || '1yypocpy'
 const dataset = process.env.VITE_SANITY_DATASET || 'production'
 
@@ -281,7 +282,7 @@ function buildShell({ profile, projects, experience, skills }) {
 
   return `
     <header>
-      <p><strong>${esc(profile.name)}</strong> — ${esc(profile.title)}</p>
+      <p><strong>${esc(profile.name)}</strong> — ${esc(siteRole)}</p>
       <nav aria-label="Primary">
         <a href="#projects">Projects</a> ·
         <a href="#experience">Experience</a> ·
@@ -700,7 +701,7 @@ function buildCaseStudyPage(project, allProjects, { cssHref, themeScript, profil
 
       <section class="cta">
         <h2>Need a frontend engineer?</h2>
-        <p>I build fast, structured web products with Vue, Angular, TypeScript, and Spring Boot. If you are hiring or scoping a project, let's talk.</p>
+        <p>I build fast, structured web products with Vue, Angular, TypeScript, Spring Boot, and agentic AI workflows. If you are hiring or scoping a project, let's talk.</p>
         <div class="actions">
           <a class="primary" href="/#contact">Start a conversation</a>
           <a class="secondary" href="mailto:${esc(profile.email || 'mustaphasunusi5@gmail.com')}">Email me</a>
@@ -796,13 +797,14 @@ ${urls
     .filter(([, url]) => /^https?:\/\//i.test(String(url)))
     .map(([key, url]) => `- ${key}: ${url}`)
     .join('\n')
-  const llms = `# ${content.profile.name} — Frontend & Fullstack Engineer
+  const llms = `# ${content.profile.name} — ${siteRole}
 
 > ${truncate(content.profile.heroBlurb || content.profile.bio, 320)}
 
 ## Profile
 - Name: ${content.profile.name}
 - Roles: ${(content.profile.roles || []).join(', ')}
+- Focus: frontend, fullstack, and agentic AI engineering
 - Email: ${content.profile.email}
 - Education: ${content.profile.degree || 'B.Sc. Computer Science'} — Ahmadu Bello University
 - Location: Nigeria (open to remote roles)
