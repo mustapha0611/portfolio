@@ -6,18 +6,20 @@
 # so no SPA rewrite is needed. Unknown paths get a real 404 (see public/404.html)
 # instead of a 200 soft-404, which is better for search engines.
 
-# Serve generated case studies at clean URLs even if Netlify pretty URLs are off.
-[[redirects]]
-  from = "/projects/:slug"
-  to = "/projects/:slug.html"
-  status = 200
-
 # Consolidate the default Netlify hostname into the canonical custom domain.
+# Keep this first: Netlify applies redirect rules in order, and the project
+# rewrite below would otherwise match /projects/* on the netlify.app host.
 [[redirects]]
   from = "https://musteey00.netlify.app/*"
   to = "https://dev-musteey.com.ng/:splat"
   status = 301
   force = true
+
+# Serve generated case studies at clean URLs even if Netlify pretty URLs are off.
+[[redirects]]
+  from = "/projects/:slug"
+  to = "/projects/:slug.html"
+  status = 200
 
 [[headers]]
   for = "/*"
