@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page not found — Sunusi Almustapha</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fafafa;
+        --fg: #0a0a0a;
+        --muted: #525252;
+        --line: #d4d4d2;
+        --chip: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0a0a;
+          --fg: #fafafa;
+          --muted: #a3a3a3;
+          --line: #2e2e2e;
+          --chip: #121212;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 560px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--chip);
+        padding: 40px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .monogram {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: var(--fg);
+        color: var(--bg);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+      }
+      h1 {
+        margin-top: 28px;
+        font-size: clamp(34px, 7vw, 48px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin-top: 16px;
+        max-width: 44ch;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      a {
+        display: inline-flex;
+        margin-top: 28px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: var(--fg);
+        color: var(--bg);
+        font-weight: 500;
+        text-decoration: none;
+      }
+      a:hover {
+        opacity: 0.86;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand"><span class="monogram">SA</span> Sunusi Almustapha</p>
+      <h1>Page not found.</h1>
+      <p>
+        That URL doesn’t exist. The portfolio lives on one page — head back and use the
+        navigation to jump to projects, experience, about, or contact.
+      </p>
+      <a href="/">Back to the portfolio</a>
+    </main>
+  </body>
+</html>
