@@ -47,6 +47,14 @@
       <path d="m6 9 6 6 6-6" />
     </template>
 
+    <template v-else-if="name === 'check'">
+      <path d="m5 12 4.5 4.5L19 7" />
+    </template>
+
+    <template v-else-if="name === 'arrow-right'">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </template>
+
     <template v-else-if="name === 'bot'">
       <rect x="4" y="8" width="16" height="12" rx="2" />
       <path d="M12 4v4M9 14h.01M15 14h.01M9 18h6" />

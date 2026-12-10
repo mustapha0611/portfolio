@@ -7,6 +7,7 @@
       <ProjectsSection :projects="projects" />
       <ExperienceSection :experience="experience" />
       <AboutSection :profile="profile" :skills="skills" />
+      <ServicesSection />
       <ContactSection :profile="profile" @toast="showToast" />
     </main>
 
@@ -48,6 +49,7 @@ import HeroSection from './components/sections/HeroSection.vue'
 import ProjectsSection from './components/sections/ProjectsSection.vue'
 import ExperienceSection from './components/sections/ExperienceSection.vue'
 import AboutSection from './components/sections/AboutSection.vue'
+import ServicesSection from './components/sections/ServicesSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 import SiteFooter from './components/sections/SiteFooter.vue'
 

@@ -105,6 +105,26 @@ export function usePortfolioMotion(rootRef) {
         })
       })
 
+      const serviceGrid = rootRef.value.querySelector('#service-grid')
+      if (serviceGrid) {
+        const cards = serviceGrid.querySelectorAll('[data-animate="service-card"]')
+        if (cards.length) {
+          gsap.from(cards, {
+            y: 22,
+            scale: 0.97,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: serviceGrid,
+              start: 'top 88%',
+              once: true,
+            },
+          })
+        }
+      }
+
       const contactItems = rootRef.value.querySelectorAll('#contact-form label, #contact-form button')
       if (contactItems.length) {
         gsap.from(contactItems, {

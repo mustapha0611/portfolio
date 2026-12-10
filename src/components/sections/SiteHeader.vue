@@ -39,6 +39,12 @@
           About
         </a>
         <a
+          href="#services"
+          class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
+        >
+          Services
+        </a>
+        <a
           href="#contact"
           class="inline-flex items-center rounded-full bg-primary px-gutter-md py-2 font-body text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container"
         >
@@ -132,6 +138,13 @@
             @click="closeMenu"
           >
             About &amp; Stack
+          </a>
+          <a
+            href="#services"
+            class="mobile-nav-link font-display text-headline-lg text-on-surface hover:underline"
+            @click="closeMenu"
+          >
+            Services
           </a>
           <a
             href="#contact"

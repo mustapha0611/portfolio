@@ -16,6 +16,48 @@ import { projectSlug } from '../src/utils/slug.js'
 const dist = resolve(process.cwd(), 'dist')
 const siteUrl = 'https://dev-musteey.com.ng'
 const siteRole = 'Frontend, Fullstack & AI Engineer'
+
+const services = [
+  {
+    price: 'From ₦200,000',
+    title: 'Web Application Development',
+    description:
+      'Modern, responsive web applications that help businesses streamline operations, manage information, and deliver seamless user experiences.',
+    deliverables: [
+      'Custom dashboards & admin portals',
+      'Responsive business websites & web apps',
+      'API integration & database-backed workflows',
+    ],
+    tags: ['React', 'Angular', 'Vue', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    cta: 'Request a Build',
+  },
+  {
+    price: 'From ₦300,000',
+    title: 'AI Solutions & Integration',
+    description:
+      'Practical AI capabilities integrated into web applications to automate repetitive work, improve customer support, and unlock smarter workflows.',
+    deliverables: [
+      'AI-powered chat & support assistants',
+      'Workflow automation & smart document processing',
+      'LLM & API integrations tailored to your product',
+    ],
+    tags: ['OpenAI / LLM APIs', 'TypeScript', 'Node.js', 'Supabase', 'Prompt Workflows'],
+    cta: 'Explore AI Integration',
+  },
+  {
+    price: 'From ₦60,000/month',
+    title: 'Application Maintenance & Support',
+    description:
+      'Ongoing technical support, performance optimization, and feature updates to keep existing web applications fast, secure, and reliable.',
+    deliverables: [
+      'Bug fixes & UI/UX refinements',
+      'Performance, security & dependency updates',
+      'Ongoing feature enhancements & monitoring',
+    ],
+    tags: ['Angular', 'React', 'Vue', 'E2E Testing', 'Docker', 'Security & Auth'],
+    cta: 'Book Monthly Support',
+  },
+]
 const projectId = process.env.VITE_SANITY_PROJECT_ID || '1yypocpy'
 const dataset = process.env.VITE_SANITY_DATASET || 'production'
 
@@ -287,6 +329,7 @@ function buildShell({ profile, projects, experience, skills }) {
         <a href="#projects">Projects</a> ·
         <a href="#experience">Experience</a> ·
         <a href="#about">About</a> ·
+        <a href="#services">Services</a> ·
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -320,6 +363,24 @@ function buildShell({ profile, projects, experience, skills }) {
         <p><strong>Education:</strong> ${esc(profile.degree || fallback.profile.degree)} — Ahmadu Bello University</p>
         <h3>Tech stack</h3>
         ${skillGroups(skills)}
+      </section>
+
+      <section id="services">
+        <h2>Services</h2>
+        <p>From modern web applications to practical AI-powered solutions, I help businesses turn ideas into reliable digital products.</p>
+        ${services
+          .map(
+            (service) => `<article>
+          <h3>${esc(service.title)}</h3>
+          <p>${esc(service.description)}</p>
+          <p>${esc(service.price)}</p>
+          <ul>${service.deliverables.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+          <p>Tech: ${esc(service.tags.join(', '))}</p>
+          <p><a href="#contact">${esc(service.cta)}</a></p>
+        </article>`,
+          )
+          .join('\n')}
+        <p>Final pricing depends on scope, integrations, and delivery timeline. Reach out for a tailored estimate.</p>
       </section>
 
       <section id="contact">
@@ -823,8 +884,13 @@ ${content.experience
   .map((item) => `- ${item.role} at ${item.company} (${item.period})`)
   .join('\n')}
 
+## Services
+${services
+  .map((service) => `- ${service.title} (${service.price}): ${truncate(service.description, 150)}`)
+  .join('\n')}
+
 ## Pages
-- [Home](${siteUrl}/): portfolio, projects, experience, about, and contact.
+- [Home](${siteUrl}/): portfolio, projects, experience, about, services, and contact.
 - [Sitemap](${siteUrl}/sitemap.xml): every indexable URL.
 `
   await writeFile(resolve(dist, 'llms.txt'), llms, 'utf8')
