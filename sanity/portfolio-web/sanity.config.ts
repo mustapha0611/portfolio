@@ -7,7 +7,7 @@ export default defineConfig({
   name: 'default',
   title: 'Portfolio-web',
 
-  projectId: '1yypocpy',
+  projectId: 'tnjwj65s',
   dataset: 'production',
 
   plugins: [structureTool(), visionTool()],

@@ -58,7 +58,7 @@ const services = [
     cta: 'Book Monthly Support',
   },
 ]
-const projectId = process.env.VITE_SANITY_PROJECT_ID || '1yypocpy'
+const projectId = 'tnjwj65s'
 const dataset = process.env.VITE_SANITY_DATASET || 'production'
 
 const client = createClient({

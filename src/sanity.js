@@ -2,8 +2,8 @@ import { createClient } from '@sanity/client'
 import { createImageUrlBuilder } from '@sanity/image-url'
 
 export const config = {
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || 'your-project-id',
-  dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
+  projectId: 'tnjwj65s',
+  dataset: 'production',
   apiVersion: '2024-01-01',
   useCdn: true
 }
