@@ -1,6 +1,8 @@
 import { createClient } from '@sanity/client'
 import { createImageUrlBuilder } from '@sanity/image-url'
 
+// Sanity project is pinned (not env-driven) so Netlify builds always read the
+// account-owned project. Dataset stays env-overridable for local experiments.
 export const config = {
   projectId: 'tnjwj65s',
   dataset: 'production',
