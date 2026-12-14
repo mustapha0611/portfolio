@@ -1,33 +1,67 @@
 <template>
   <article
-    class="project-card flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-md transition-[transform,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface md:p-gutter-lg"
+    class="project-card group flex flex-col justify-between gap-gutter-md rounded-md border border-outline-variant bg-surface-lowest p-gutter-md transition-[transform,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface md:p-gutter-lg"
+    :class="cardSpan"
   >
-    <div class="flex flex-col gap-gutter-sm">
-      <div class="flex items-center justify-between gap-gutter-sm">
-        <span class="rounded-sm bg-primary px-2.5 py-1 font-label text-label-sm text-on-primary">
-          {{ category }}
-        </span>
-        <span class="font-label text-label-sm text-outline">{{ indexLabel }}</span>
+    <div
+      class="flex flex-col gap-gutter-sm"
+      :class="sideBySide ? 'grid grid-cols-1 items-center gap-gutter-lg md:grid-cols-12' : ''"
+    >
+      <div v-if="imageUrl" :class="imageSpan">
+        <div
+          class="aspect-video w-full overflow-hidden rounded-sm border border-outline-variant bg-surface-container-low"
+          :class="{ 'mb-1': !sideBySide }"
+        >
+          <img
+            :src="imageUrl"
+            :alt="`${project.title} project preview`"
+            loading="lazy"
+            class="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+          />
+        </div>
       </div>
 
-      <header>
-        <h3 class="font-headline text-headline-md text-on-surface">
-          <a :href="caseStudyHref" class="hover:underline">{{ project.title }}</a>
-        </h3>
-      </header>
+      <div class="flex flex-col gap-gutter-sm" :class="contentSpan">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span
+            class="rounded-sm px-2.5 py-1 font-label text-label-sm"
+            :class="
+              featured
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface-container text-on-surface'
+            "
+          >
+            {{ category }}
+          </span>
+          <span class="font-label text-label-sm text-outline">{{ indexLabel }}</span>
+        </div>
 
-      <p class="text-pretty font-body text-body-sm text-on-surface-variant md:text-body-md">
-        {{ project.description }}
-      </p>
+        <header>
+          <h3
+            class="font-headline text-on-surface"
+            :class="featured ? 'text-headline-lg' : 'text-headline-md'"
+          >
+            <a :href="caseStudyHref" class="hover:underline">{{ project.title }}</a>
+          </h3>
+        </header>
 
-      <div v-if="tags.length" class="flex flex-wrap gap-gutter-xs pt-1">
-        <span
-          v-for="tag in tags"
-          :key="tag"
-          class="rounded-sm bg-surface-low px-2.5 py-1 font-label text-label-sm uppercase text-on-surface-variant"
-        >
-          {{ tag }}
-        </span>
+        <p class="text-pretty font-body text-body-md text-on-surface-variant">
+          {{ project.description }}
+        </p>
+
+        <p v-if="role" class="font-body text-body-sm text-on-surface">
+          <span class="mr-1.5 font-label text-label-sm text-outline">ROLE</span>{{ role }}
+        </p>
+
+        <div v-if="tags.length" class="flex flex-wrap gap-gutter-xs pt-1">
+          <span
+            v-for="tag in tags"
+            :key="tag"
+            class="rounded-sm bg-surface-low px-2.5 py-1 font-label text-label-sm uppercase text-on-surface-variant"
+          >
+            {{ tag }}
+          </span>
+        </div>
       </div>
     </div>
 
@@ -42,9 +76,9 @@
           <p class="mb-1 font-label text-label-sm text-outline">ARCHITECTURE</p>
           <p class="font-body text-body-sm text-on-surface-variant">{{ project.architecture }}</p>
         </div>
-        <div v-if="project.focus">
-          <p class="mb-1 font-label text-label-sm text-outline">FOCUS</p>
-          <p class="font-body text-body-sm text-on-surface-variant">{{ project.focus }}</p>
+        <div v-if="detailPanel">
+          <p class="mb-1 font-label text-label-sm text-outline">{{ detailPanel.label }}</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ detailPanel.value }}</p>
         </div>
       </div>
     </div>
@@ -112,6 +146,30 @@ const props = defineProps({
 const open = ref(false)
 const panel = ref(null)
 
+const featured = computed(() => props.index === 0)
+const wide = computed(() => props.index === 1)
+const sideBySide = computed(() => featured.value || wide.value)
+
+const cardSpan = computed(() => {
+  if (featured.value) return 'md:col-span-2 lg:col-span-3'
+  if (wide.value) return 'md:col-span-2 lg:col-span-2'
+  return ''
+})
+
+const imageSpan = computed(() => {
+  if (featured.value) return 'lg:col-span-7'
+  if (wide.value) return 'md:col-span-6'
+  return ''
+})
+
+const contentSpan = computed(() => {
+  if (featured.value) return 'lg:col-span-5'
+  if (wide.value) return 'md:col-span-6'
+  return ''
+})
+
+const imageUrl = computed(() => props.project.imageUrl || '')
+
 const category = computed(() => (props.project.category || 'PROJECT').toUpperCase())
 
 const indexLabel = computed(
@@ -122,7 +180,17 @@ const indexLabel = computed(
 
 const tags = computed(() => (Array.isArray(props.project.tags) ? props.project.tags : []))
 
-const hasDetails = computed(() => Boolean(props.project.architecture || props.project.focus))
+const role = computed(() => props.project.role || '')
+
+const detailPanel = computed(() => {
+  if (props.project.outcome) return { label: 'OUTCOME', value: props.project.outcome }
+  if (props.project.focus) return { label: 'FOCUS', value: props.project.focus }
+  return null
+})
+
+const hasDetails = computed(
+  () => Boolean(props.project.architecture || detailPanel.value),
+)
 
 const panelId = computed(
   () => `project-details-${props.project._id || props.index}`,

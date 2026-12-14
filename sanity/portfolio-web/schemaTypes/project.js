@@ -27,6 +27,12 @@ export default {
       validation: Rule => Rule.required()
     },
     {
+      name: 'role',
+      title: 'Role',
+      type: 'string',
+      description: 'What you owned on the project, e.g. "Frontend architecture & RxJS state".'
+    },
+    {
       name: 'category',
       title: 'Category',
       type: 'string',
@@ -55,6 +61,12 @@ export default {
       title: 'Focus',
       type: 'text',
       description: 'Shown in the expandable "Project details" panel.'
+    },
+    {
+      name: 'outcome',
+      title: 'Outcome',
+      type: 'text',
+      description: 'Result or impact. Shown instead of Focus when present.'
     },
     {
       name: 'tags',

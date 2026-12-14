@@ -7,18 +7,20 @@
         class="flex flex-col items-start gap-gutter-lg lg:col-span-8"
         data-animate="hero-reveal"
       >
-        <h1 class="text-balance font-display text-display-lg-mobile text-on-surface md:text-display-lg">
-          <span
-            ref="roleEl"
-            class="inline-block border-b-2 border-on-surface pb-0.5"
-          >
-            {{ currentRole }}
-          </span>
-          <span class="block text-on-surface-variant">{{ tagline }}</span>
+        <h1
+          class="text-balance font-display text-display-lg-mobile text-on-surface md:text-display-lg"
+        >
+          {{ heroHeadline }}
         </h1>
 
-        <p class="max-w-prose text-pretty font-body text-body-md text-on-surface-variant md:text-body-lg">
-          {{ heroBlurb }}
+        <p
+          class="max-w-prose text-pretty font-body text-body-md text-on-surface-variant md:text-body-lg"
+        >
+          I'm
+          <strong class="border-b border-on-surface pb-0.5 font-semibold text-on-surface">
+            {{ shortName }}
+          </strong
+          >, {{ heroIntro }}
         </p>
 
         <div class="flex w-full flex-wrap items-center gap-gutter-sm pt-gutter-xs sm:w-auto sm:gap-gutter-md">
@@ -26,13 +28,13 @@
             href="#projects"
             class="inline-flex flex-1 items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-3 font-body text-label-lg text-on-primary transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
           >
-            <span>View work</span>
+            <span>Explore My Work</span>
           </a>
           <a
             href="#contact"
             class="inline-flex flex-1 items-center justify-center gap-gutter-sm rounded-full border border-on-surface bg-surface-lowest px-gutter-lg py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
           >
-            <span>Book a call</span>
+            <span>Let's Connect</span>
           </a>
         </div>
       </div>
@@ -43,18 +45,30 @@
       >
         <div class="flex flex-col gap-gutter-sm p-gutter-md md:gap-gutter-md md:p-gutter-lg">
           <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
-            <span class="font-label text-label-sm text-outline">PROFILE</span>
+            <span class="font-label text-label-sm text-outline">{{ nameLabel }}</span>
             <span class="font-label text-label-sm text-on-surface">{{ year }}</span>
           </div>
 
           <div class="flex flex-col gap-gutter-xs md:gap-gutter-sm">
             <div class="flex items-baseline justify-between gap-gutter-md">
-              <span class="font-label text-label-sm text-outline">ROLES</span>
-              <span class="text-right font-body text-body-sm text-on-surface">{{ rolesLabel }}</span>
+              <span class="font-label text-label-sm text-outline">FOCUS</span>
+              <span class="text-right font-body text-body-sm text-on-surface">{{ focus }}</span>
             </div>
             <div class="flex items-baseline justify-between gap-gutter-md">
               <span class="font-label text-label-sm text-outline">CREATOR</span>
-              <span class="text-right font-body text-body-sm text-on-surface">{{ creator }}</span>
+              <a
+                v-if="creatorUrl"
+                :href="creatorUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-right font-body text-body-sm text-on-surface hover:underline"
+              >
+                <span>{{ creator }}</span>
+                <AppIcon name="arrow-up-right" :size="14" />
+              </a>
+              <span v-else class="text-right font-body text-body-sm text-on-surface">
+                {{ creator }}
+              </span>
             </div>
             <div class="flex items-baseline justify-between gap-gutter-md">
               <span class="font-label text-label-sm text-outline">DEGREE</span>
@@ -83,8 +97,8 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import gsap from 'gsap'
+import { computed } from 'vue'
+import AppIcon from '../AppIcon.vue'
 
 const props = defineProps({
   profile: {
@@ -99,81 +113,36 @@ const props = defineProps({
 
 const fallbackRoles = ['Frontend Engineer', 'Tech Creator', 'AI Engineer', 'Fullstack Developer']
 
-const roleEl = ref(null)
-const currentIndex = ref(0)
-let rotator = null
-
 const heroRoles = computed(() => {
   const list = Array.isArray(props.roles) ? props.roles.filter(Boolean) : []
   return list.length ? list : fallbackRoles
 })
 
-const currentRole = computed(() => heroRoles.value[currentIndex.value] || fallbackRoles[0])
-
-const tagline = computed(
-  () => props.profile?.tagline || 'shipping fast, structured web products.',
+const heroHeadline = computed(
+  () =>
+    props.profile?.heroHeadline ||
+    "I build things for the web and explore what's possible with AI.",
 )
 
-const heroBlurb = computed(
+const shortName = computed(() => props.profile?.shortName || 'Mustapha')
+
+const heroIntro = computed(
   () =>
-    props.profile?.heroBlurb ||
-    "I'm Sunusi Almustapha — building end-to-end interfaces, fullstack systems, and agentic AI workflows while creating technical content for developers.",
+    props.profile?.heroIntro ||
+    'a Software Engineer passionate about building useful digital products, solving problems and exploring better ways to create software.',
 )
 
 const year = computed(() => props.profile?.year || '2026')
-const creator = computed(() => props.profile?.creator || 'Tech Content & Workflows')
-const degree = computed(() => props.profile?.degree || 'B.Sc. Computer Science')
-const rolesLabel = computed(
-  () => props.profile?.rolesLabel || 'Frontend, Fullstack, AI',
+const nameLabel = computed(() =>
+  (props.profile?.name || 'Sunusi Almustapha').toUpperCase(),
 )
+const focus = computed(() => props.profile?.focus || 'Web Apps & Applied AI')
+const creator = computed(() => props.profile?.creator || 'TikTok · Tech & Workflows')
+const creatorUrl = computed(() => props.profile?.creatorUrl || '')
+const degree = computed(() => props.profile?.degree || 'B.Sc. Computer Science')
 
 const marqueeRoles = computed(() => {
   const source = heroRoles.value.length ? heroRoles.value : fallbackRoles
   return [...source, ...source]
-})
-
-function advanceRole() {
-  if (heroRoles.value.length < 2) return
-
-  const nextIndex = (currentIndex.value + 1) % heroRoles.value.length
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  if (prefersReducedMotion || !roleEl.value) {
-    currentIndex.value = nextIndex
-    return
-  }
-
-  gsap.to(roleEl.value, {
-    y: -10,
-    opacity: 0,
-    duration: 0.3,
-    ease: 'power2.in',
-    onComplete: async () => {
-      currentIndex.value = nextIndex
-      await nextTick()
-      gsap.fromTo(
-        roleEl.value,
-        { y: 12, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.42,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        },
-      )
-    },
-  })
-}
-
-onMounted(() => {
-  if (heroRoles.value.length > 1) {
-    rotator = window.setInterval(advanceRole, 2600)
-  }
-})
-
-onBeforeUnmount(() => {
-  if (rotator) window.clearInterval(rotator)
-  if (roleEl.value) gsap.killTweensOf(roleEl.value)
 })
 </script>

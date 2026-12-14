@@ -79,31 +79,47 @@ const roles = computed(() => {
 // this only fills the gap until the new Studio fields are filled in.
 const projectDetails = {
   tcmp: {
-    indexLabel: '01 / ENTERPRISE',
+    indexLabel: '01 / FEATURED CASE STUDY',
+    description:
+      'Built to replace manual spreadsheets and fragmented certificate tracking with one centralized portal for course enrollment, progress monitoring, and instant credential verification.',
+    role: 'Frontend architecture, Angular Material tables & RxJS state',
     architecture:
       'Modular Angular feature modules with reactive RxJS state streams and role-based certificate verification views.',
-    focus: 'Streamlined admin workflows and accessible Angular Material data tables.',
+    outcome:
+      'Streamlined admin workflows and accessible Angular Material data tables, cutting manual certification steps by ~70%.',
   },
   'arb hunt': {
     indexLabel: '02 / REAL-TIME',
+    description:
+      'Solves the slow manual work of comparing prices across exchanges by scanning markets in real time to surface profitable arbitrage spreads.',
+    role: 'Vue 3 dashboard & Node.js spread filtering',
     architecture:
       'Vue 3 composition API dashboard paired with a Node.js market scanner and low-latency spread filtering.',
     focus: 'High-density tabular clarity so traders can evaluate spreads in seconds.',
   },
   'airdrop tracker': {
     indexLabel: '03 / SUPABASE',
+    description:
+      'Organizes scattered airdrop tasks and deadlines into one workspace with Supabase authentication and live syncing.',
+    role: 'Typed Vue client & Supabase data model',
     architecture:
       'Typed Vue + Supabase client with row-level security, instant status filters, and persistent task checklists.',
     focus: 'Flexible enough to double as a general-purpose personal task tracker.',
   },
   'ux designer portfolio': {
     indexLabel: '04 / CLIENT',
+    description:
+      "Translated a UI/UX designer's Figma system into a fast, responsive portfolio built for clear case-study reading.",
+    role: 'Vue SPA, responsive layouts & transitions',
     architecture:
       'Lightweight Vue SPA with responsive case study layouts and GPU-composited micro-interactions.',
     focus: "Pixel-faithful translation of the designer's Figma system across mobile and desktop.",
   },
   halalend: {
     indexLabel: '05 / FINTECH',
+    description:
+      'Zero-interest crypto lending interface designed to make ethical loan terms, collateral ratios, and repayment schedules easy to understand.',
+    role: 'Component-driven Vue UI & loan dashboards',
     architecture:
       'Component-driven Vue interface presenting collateral ratios, repayment schedules, and lending pools clearly.',
     focus:
@@ -111,6 +127,9 @@ const projectDetails = {
   },
   foodlie: {
     indexLabel: '06 / COMMERCE',
+    description:
+      'Food ordering web app focused on quick meal discovery, live order tracking, and a friction-free mobile checkout flow.',
+    role: 'Responsive storefront, cart state & checkout UI',
     architecture:
       'Responsive Vue storefront with reactive cart state, category filtering, and live order status steps.',
     focus: 'Mobile-first checkout speed and clear order progress feedback.',
@@ -123,8 +142,11 @@ function enrichProject(project) {
   return {
     ...project,
     indexLabel: project.indexLabel || details.indexLabel,
+    description: project.description || details.description,
+    role: project.role || details.role,
     architecture: project.architecture || details.architecture,
     focus: project.focus || details.focus,
+    outcome: project.outcome || details.outcome,
   }
 }
 
@@ -134,7 +156,7 @@ const fallbackProjects = [
     title: 'TCMP',
     category: 'Angular',
     description:
-      'Centralized training and certificate management portal for course enrollment, progress monitoring, and credential verification.',
+      'Built to replace manual spreadsheets and fragmented certificate tracking with one centralized portal for course enrollment, progress monitoring, and instant credential verification.',
     tags: ['Angular Material', 'SCSS', 'TypeScript'],
     link: 'https://drive.google.com/file/d/144bcbM5DC8xTgZpuwYc64NzgOG4UUc_n/view',
     github: 'https://github.com/mustapha0611/',
@@ -144,7 +166,7 @@ const fallbackProjects = [
     title: 'Arb Hunt',
     category: 'Vue',
     description:
-      'Real-time arbitrage discovery platform scanning markets to surface profitable price spreads across exchanges.',
+      'Solves the slow manual work of comparing prices across exchanges by scanning markets in real time to surface profitable arbitrage spreads.',
     tags: ['Vue.js', 'TypeScript', 'Node.js'],
     link: 'https://drive.google.com/file/d/1GSbHtZ4gHlchphN1K2QetVOkTQl5Ywaf/view',
     github: 'https://github.com/mustapha0611/',
@@ -154,7 +176,7 @@ const fallbackProjects = [
     title: 'Airdrop Tracker',
     category: 'Vue',
     description:
-      'Task and opportunity tracker managing crypto airdrops in real time with Supabase authentication and live syncing.',
+      'Organizes scattered airdrop tasks and deadlines into one workspace with Supabase authentication and live syncing.',
     tags: ['Vue.js', 'TypeScript', 'Supabase'],
     link: 'https://airdrops-tracker.netlify.app/',
     github: 'https://github.com/mustapha0611/airdrop-tracker',
@@ -164,7 +186,7 @@ const fallbackProjects = [
     title: 'UX Designer Portfolio',
     category: 'Vue',
     description:
-      'Responsive portfolio website for a UI/UX designer built for visual clarity, smooth transitions, and fast load times.',
+      "Translated a UI/UX designer's Figma system into a fast, responsive portfolio built for clear case-study reading.",
     tags: ['Vue.js', 'Tailwind CSS'],
     link: 'https://uxnuhuman.netlify.app/',
     github: 'https://github.com/mustapha0611/uxnuhuman',
@@ -174,7 +196,7 @@ const fallbackProjects = [
     title: 'Halalend',
     category: 'Vue',
     description:
-      'Zero-interest crypto lending platform focused on ethical finance, transparent loan structures, and dashboard clarity.',
+      'Zero-interest crypto lending interface designed to make ethical loan terms, collateral ratios, and repayment schedules easy to understand.',
     tags: ['Vue.js', 'Tailwind CSS'],
     link: 'https://halalend.netlify.app/',
     github: 'https://github.com/mustapha0611/halal-lend',
@@ -184,7 +206,7 @@ const fallbackProjects = [
     title: 'Foodlie',
     category: 'Vue',
     description:
-      'Food ordering web app built for quick meal discovery, real-time order tracking, and a friction-free checkout flow.',
+      'Food ordering web app focused on quick meal discovery, live order tracking, and a friction-free mobile checkout flow.',
     tags: ['Vue.js', 'Tailwind CSS'],
     link: 'https://foodliev3.netlify.app/',
     github: 'https://github.com/mustapha0611',
@@ -230,17 +252,25 @@ const fallbackExperience = [
 
 const fallbackProfile = {
   name: 'Sunusi Almustapha',
+  shortName: 'Mustapha',
   title: 'Frontend Engineer',
+  heroHeadline: "I build things for the web and explore what's possible with AI.",
   tagline: 'shipping fast, structured web products.',
   heroBlurb:
     "I'm Sunusi Almustapha — building end-to-end interfaces, fullstack systems, and agentic AI workflows while creating technical content for developers.",
-  bio: 'Computer Science graduate from Ahmadu Bello University shipping full-stack government platforms and high-converting web products with Angular, Spring Boot, and Vue.js.\n\nFrom owning end-to-end procurement and licensing modules (NSIA PVMS, NCC) and leading SQLi/XSS security remediation to crafting SEO-first landing pages and admin dashboards, I pair clean UI engineering with reliable backend architecture.',
+  heroIntro:
+    'a Software Engineer passionate about building useful digital products, solving problems and exploring better ways to create software.',
+  bio: "I'm a Software Engineer who enjoys building things, learning how systems work and finding practical solutions to problems. My work has taken me through enterprise software development, frontend engineering and, more recently, applied AI.\n\nAfter studying Computer Science at Ahmadu Bello University, I've spent my time shipping full-stack government platforms (NSIA PVMS, NCC) with Angular and Spring Boot, hardening applications against security issues, and crafting fast Vue and React interfaces.",
   email: 'mustaphasunusi5@gmail.com',
   roles: ['Frontend Engineer', 'Tech Creator', 'AI Engineer', 'Fullstack Developer'],
   rolesLabel: 'Frontend, Fullstack, AI',
-  creator: 'Tech Content & Workflows',
+  focus: 'Web Apps & Applied AI',
+  creator: 'TikTok · Tech & Workflows',
+  creatorUrl: '',
   degree: 'B.Sc. Computer Science',
   year: '2026',
+  contactBlurb:
+    'Hiring for a frontend engineering team or scoping a freelance product build? Send a note or reach out directly.',
   socials: {
     github: 'https://github.com/mustapha0611',
     linkedin: 'https://www.linkedin.com/in/almustapha-sunusi/',

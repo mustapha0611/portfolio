@@ -1,22 +1,24 @@
 <template>
   <footer class="border-t border-outline-variant bg-surface">
     <div
-      class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-gutter-md px-5 py-gutter-xl md:flex-row md:items-center md:px-gutter-xl"
+      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-gutter-md px-5 py-gutter-xl sm:flex-row md:px-gutter-xl"
     >
       <p class="font-body text-body-sm text-outline">
         © {{ year }} {{ name }}
       </p>
 
-      <div class="flex flex-wrap items-center gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
         <a
           v-for="link in links"
           :key="link.label"
           :href="link.href"
           :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
           :rel="link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
-          class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
+          :aria-label="link.label"
+          class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
         >
-          {{ link.label }}
+          <AppIcon :name="link.icon" :size="16" />
+          <span>{{ link.label }}</span>
         </a>
       </div>
     </div>
@@ -25,6 +27,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import AppIcon from '../AppIcon.vue'
 
 const props = defineProps({
   profile: {
@@ -41,21 +44,22 @@ const links = computed(() => {
 
   return [
     {
-      label: 'GitHub',
-      href: socials.github || 'https://github.com/mustapha0611',
-    },
-    {
       label: 'LinkedIn',
+      icon: 'linkedin',
       href: socials.linkedin || 'https://www.linkedin.com/in/almustapha-sunusi/',
     },
     {
-      label: 'X / Twitter',
-      href: socials.twitter || 'https://twitter.com/mustaphams007',
+      label: 'GitHub',
+      icon: 'github',
+      href: socials.github || 'https://github.com/mustapha0611',
     },
+    { label: 'TikTok', icon: 'tiktok', href: socials.tiktok },
+    { label: 'Instagram', icon: 'instagram', href: socials.instagram },
     {
       label: 'Email',
+      icon: 'mail',
       href: `mailto:${props.profile?.email || 'mustaphasunusi5@gmail.com'}`,
     },
-  ]
+  ].filter((link) => Boolean(link.href))
 })
 </script>

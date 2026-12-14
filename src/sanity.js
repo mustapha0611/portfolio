@@ -31,7 +31,9 @@ export async function getProjects() {
     "tags": tags[]->name,
     "imageUrl": mainImage.asset->url,
     link,
-    github
+    github,
+    role,
+    outcome
   }`)
 }
 
@@ -58,15 +60,20 @@ export async function getExperience() {
 export async function getProfile() {
   return await client.fetch(`*[_type == "profile"][0] {
     name,
+    shortName,
     title,
     bio,
     email,
     socials,
     tagline,
+    heroHeadline,
     heroBlurb,
+    heroIntro,
     roles,
     rolesLabel,
+    focus,
     creator,
+    creatorUrl,
     degree,
     year,
     contactBlurb

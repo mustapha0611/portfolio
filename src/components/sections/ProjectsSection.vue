@@ -39,7 +39,7 @@
 
     <div
       ref="gridRef"
-      class="grid grid-cols-1 items-start gap-gutter-md md:grid-cols-2 md:gap-gutter-lg lg:grid-cols-3"
+      class="grid grid-cols-1 items-stretch gap-gutter-md md:grid-cols-2 md:gap-gutter-lg lg:grid-cols-3"
       data-animate="stagger-grid"
     >
       <ProjectCard

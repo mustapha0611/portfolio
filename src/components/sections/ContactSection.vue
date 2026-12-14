@@ -20,6 +20,21 @@
             <span>{{ email }}</span>
           </a>
         </div>
+
+        <div v-if="socialLinks.length" class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a
+            v-for="link in socialLinks"
+            :key="link.label"
+            :href="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="link.label"
+            class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
+          >
+            <AppIcon :name="link.icon" :size="16" />
+            <span>{{ link.label }}</span>
+          </a>
+        </div>
       </div>
 
       <div
@@ -121,6 +136,25 @@ const contactBlurb = computed(
     props.profile?.contactBlurb ||
     'Hiring for a frontend engineering team or scoping a freelance product build? Send a note or reach out directly.',
 )
+
+const socialLinks = computed(() => {
+  const socials = props.profile?.socials || {}
+
+  return [
+    {
+      label: 'LinkedIn',
+      icon: 'linkedin',
+      href: socials.linkedin || 'https://www.linkedin.com/in/almustapha-sunusi/',
+    },
+    {
+      label: 'GitHub',
+      icon: 'github',
+      href: socials.github || 'https://github.com/mustapha0611',
+    },
+    { label: 'TikTok', icon: 'tiktok', href: socials.tiktok },
+    { label: 'Instagram', icon: 'instagram', href: socials.instagram },
+  ].filter((link) => Boolean(link.href))
+})
 
 async function handleSubmit() {
   isSubmitting.value = true

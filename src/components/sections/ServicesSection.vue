@@ -4,7 +4,7 @@
     class="mx-auto max-w-6xl border-t border-outline-variant px-5 py-section-sm md:px-gutter-xl md:py-section-lg"
   >
     <div class="flex max-w-2xl flex-col gap-gutter-sm" data-animate="fade-up">
-      <span class="font-label text-label-sm uppercase tracking-wider text-outline">Services</span>
+      <span class="font-label text-label-sm uppercase tracking-wider text-outline">Working Together</span>
       <h2
         class="text-balance font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg"
       >
@@ -102,7 +102,7 @@ import AppIcon from '../AppIcon.vue'
 
 const services = [
   {
-    label: '01 / WEB APPS',
+    label: 'Web Applications',
     price: 'From ₦200,000',
     title: 'Web Application Development',
     description:
@@ -117,7 +117,7 @@ const services = [
     featured: true,
   },
   {
-    label: '02 / AI SYSTEMS',
+    label: 'Applied AI',
     price: 'From ₦300,000',
     title: 'AI Solutions & Integration',
     description:
@@ -132,7 +132,7 @@ const services = [
     featured: false,
   },
   {
-    label: '03 / RETAINER',
+    label: 'Ongoing Support',
     price: 'From ₦60,000/month',
     title: 'Application Maintenance & Support',
     description:

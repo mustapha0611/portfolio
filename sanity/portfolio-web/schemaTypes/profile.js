@@ -10,22 +10,40 @@ export default {
       validation: Rule => Rule.required()
     },
     {
+      name: 'shortName',
+      title: 'Short Name',
+      type: 'string',
+      description: 'Casual name used in the hero intro, e.g. "Mustapha".'
+    },
+    {
       name: 'title',
       title: 'Title',
       type: 'string',
       validation: Rule => Rule.required()
     },
     {
+      name: 'heroHeadline',
+      title: 'Hero Headline',
+      type: 'string',
+      description: 'Main hero headline, e.g. "I build things for the web and explore what\'s possible with AI."'
+    },
+    {
       name: 'tagline',
       title: 'Hero Tagline',
       type: 'string',
-      description: 'Second line of the hero headline, e.g. "shipping fast, structured web products."'
+      description: 'Legacy second line of the hero headline.'
     },
     {
       name: 'heroBlurb',
       title: 'Hero Blurb',
       type: 'text',
-      description: 'Short introduction shown under the hero headline.'
+      description: 'Legacy short introduction shown under the hero headline.'
+    },
+    {
+      name: 'heroIntro',
+      title: 'Hero Intro',
+      type: 'text',
+      description: 'Sentence that follows "I\'m <Short Name>, ..." in the hero.'
     },
     {
       name: 'bio',
@@ -49,12 +67,24 @@ export default {
       name: 'rolesLabel',
       title: 'Roles Label',
       type: 'string',
-      description: 'Compact label shown in the profile card, e.g. "Frontend, Fullstack, AI".'
+      description: 'Compact role label, e.g. "Frontend, Fullstack, AI".'
+    },
+    {
+      name: 'focus',
+      title: 'Focus Label',
+      type: 'string',
+      description: 'Shown as FOCUS in the hero spec card, e.g. "Web Apps & Applied AI".'
     },
     {
       name: 'creator',
       title: 'Creator Focus',
       type: 'string'
+    },
+    {
+      name: 'creatorUrl',
+      title: 'Creator Link',
+      type: 'url',
+      description: 'TikTok (or other) profile linked from the hero CREATOR row.'
     },
     {
       name: 'degree',
@@ -78,7 +108,9 @@ export default {
       fields: [
         { name: 'github', title: 'GitHub', type: 'url' },
         { name: 'linkedin', title: 'LinkedIn', type: 'url' },
-        { name: 'twitter', title: 'Twitter', type: 'url' }
+        { name: 'twitter', title: 'Twitter', type: 'url' },
+        { name: 'tiktok', title: 'TikTok', type: 'url' },
+        { name: 'instagram', title: 'Instagram', type: 'url' }
       ]
     }
   ]

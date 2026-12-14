@@ -70,11 +70,11 @@ const client = createClient({
 
 const queries = {
   profile: `*[_type == "profile"][0] {
-    name, title, bio, email, socials, tagline, heroBlurb, roles,
-    rolesLabel, creator, degree, year, contactBlurb
+    name, shortName, title, bio, email, socials, tagline, heroHeadline, heroBlurb, heroIntro, roles,
+    rolesLabel, focus, creator, creatorUrl, degree, year, contactBlurb
   }`,
   projects: `*[_type == "project"] | order(order asc) {
-    _id, title, "slug": slug.current, description, category, indexLabel, architecture, focus,
+    _id, title, "slug": slug.current, description, category, indexLabel, architecture, focus, role, outcome,
     "tags": tags[]->name, link, github
   }`,
   experience: `*[_type == "experience"] | order(order asc) {
@@ -86,13 +86,20 @@ const queries = {
 const fallback = {
   profile: {
     name: 'Sunusi Almustapha',
+    shortName: 'Mustapha',
     title: 'Frontend Engineer',
+    heroHeadline: "I build things for the web and explore what's possible with AI.",
     tagline: 'shipping fast, structured web products.',
     heroBlurb:
-      "I'm Sunusi Almustapha — building end-to-end interfaces, fullstack systems, and agentic AI workflows while creating technical content for developers.",
-    bio: 'Computer Science graduate from Ahmadu Bello University shipping full-stack government platforms and high-converting web products with Angular, Spring Boot, and Vue.js.\n\nFrom owning end-to-end procurement and licensing modules (NSIA PVMS, NCC) and leading SQLi/XSS security remediation to crafting SEO-first landing pages and admin dashboards, I pair clean UI engineering with reliable backend architecture.',
+      "I'm Mustapha, a Software Engineer passionate about building useful digital products, solving problems and exploring better ways to create software.",
+    heroIntro:
+      'a Software Engineer passionate about building useful digital products, solving problems and exploring better ways to create software.',
+    bio: "I'm a Software Engineer who enjoys building things, learning how systems work and finding practical solutions to problems. My work has taken me through enterprise software development, frontend engineering and, more recently, applied AI.\n\nAfter studying Computer Science at Ahmadu Bello University, I've spent my time shipping full-stack government platforms (NSIA PVMS, NCC) with Angular and Spring Boot, hardening applications against security issues, and crafting fast Vue and React interfaces.",
     email: 'mustaphasunusi5@gmail.com',
     roles: ['Frontend Engineer', 'Tech Creator', 'AI Engineer', 'Fullstack Developer'],
+    focus: 'Web Apps & Applied AI',
+    creator: 'TikTok · Tech & Workflows',
+    creatorUrl: '',
     degree: 'B.Sc. Computer Science',
     year: '2026',
     contactBlurb:
@@ -229,7 +236,13 @@ async function load(key) {
 }
 
 function socialLinks(profile) {
-  const labels = { github: 'GitHub', linkedin: 'LinkedIn', twitter: 'X (Twitter)' }
+  const labels = {
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    twitter: 'X (Twitter)',
+    tiktok: 'TikTok',
+    instagram: 'Instagram',
+  }
   return Object.entries(profile.socials || {})
     .map(([key, url]) => {
       const href = safeUrl(url)
@@ -256,6 +269,8 @@ function projectList(projects) {
           <h3><a href="/projects/${projectSlug(project)}">${esc(project.title)}</a></h3>
           <p>${esc(project.description)}</p>
           <p>Category: ${esc(project.category || 'Project')}</p>
+          ${project.role ? `<p>Role: ${esc(project.role)}</p>` : ''}
+          ${project.outcome ? `<p>Outcome: ${esc(project.outcome)}</p>` : ''}
           ${tags}
           ${links ? `<p>${links}</p>` : ''}
         </article>
@@ -336,12 +351,11 @@ function buildShell({ profile, projects, experience, skills }) {
     <main id="top">
       <section aria-labelledby="prerender-hero">
         <h1 id="prerender-hero">
-          ${esc(roles[0])}
-          <span>${esc(profile.tagline)}</span>
+          ${esc(profile.heroHeadline || "I build things for the web and explore what's possible with AI.")}
         </h1>
-        <p>${esc(profile.heroBlurb)}</p>
+        <p>I'm <strong>${esc(profile.shortName || 'Mustapha')}</strong>, ${esc(profile.heroIntro || profile.heroBlurb)}</p>
         <p>Roles: ${esc(roles.join(', '))}</p>
-        <p><a href="#projects">View work</a>${email ? ` · <a href="${email}">Email ${esc(profile.name)}</a>` : ''}</p>
+        <p><a href="#projects">Explore My Work</a> · <a href="#contact">Let's Connect</a>${email ? ` · <a href="${email}">Email ${esc(profile.name)}</a>` : ''}</p>
         ${socials ? `<ul>${socials}</ul>` : ''}
       </section>
 
@@ -366,7 +380,8 @@ function buildShell({ profile, projects, experience, skills }) {
       </section>
 
       <section id="services">
-        <h2>Services</h2>
+        <p>Working Together</p>
+        <h2>How I Can Help You Build Better Software.</h2>
         <p>From modern web applications to practical AI-powered solutions, I help businesses turn ideas into reliable digital products.</p>
         ${services
           .map(
@@ -756,8 +771,10 @@ function buildCaseStudyPage(project, allProjects, { cssHref, themeScript, profil
         <p>${esc(project.title)} is part of my selected work. Below is a short breakdown of the problem it solves, how it is built, and the product decisions that shaped it.</p>
       </section>
 
+      ${project.role ? `<section><h2>Role</h2><p>${esc(project.role)}</p></section>` : ''}
       ${project.architecture ? `<section><h2>Architecture</h2><p>${esc(project.architecture)}</p></section>` : ''}
-      ${project.focus ? `<section><h2>Focus</h2><p>${esc(project.focus)}</p></section>` : ''}
+      ${project.outcome ? `<section><h2>Outcome</h2><p>${esc(project.outcome)}</p></section>` : ''}
+      ${!project.outcome && project.focus ? `<section><h2>Focus</h2><p>${esc(project.focus)}</p></section>` : ''}
       ${chips ? `<section><h2>Stack</h2>${chips}</section>` : ''}
 
       <section class="cta">
