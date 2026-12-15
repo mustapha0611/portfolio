@@ -151,7 +151,11 @@ const socialLinks = computed(() => {
       icon: 'github',
       href: socials.github || 'https://github.com/mustapha0611',
     },
-    { label: 'TikTok', icon: 'tiktok', href: socials.tiktok },
+    {
+      label: 'TikTok',
+      icon: 'tiktok',
+      href: socials.tiktok || 'https://www.tiktok.com/@musteey.dev',
+    },
     { label: 'Instagram', icon: 'instagram', href: socials.instagram },
   ].filter((link) => Boolean(link.href))
 })

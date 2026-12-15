@@ -266,7 +266,7 @@ const fallbackProfile = {
   rolesLabel: 'Frontend, Fullstack, AI',
   focus: 'Web Apps & Applied AI',
   creator: 'TikTok · Tech & Workflows',
-  creatorUrl: '',
+  creatorUrl: 'https://www.tiktok.com/@musteey.dev',
   degree: 'B.Sc. Computer Science',
   year: '2026',
   contactBlurb:
@@ -275,6 +275,7 @@ const fallbackProfile = {
     github: 'https://github.com/mustapha0611',
     linkedin: 'https://www.linkedin.com/in/almustapha-sunusi/',
     twitter: 'https://twitter.com/mustaphams007',
+    tiktok: 'https://www.tiktok.com/@musteey.dev',
   },
 }
 
