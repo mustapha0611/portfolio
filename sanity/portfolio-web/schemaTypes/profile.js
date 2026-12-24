@@ -102,6 +102,12 @@ export default {
       type: 'text'
     },
     {
+      name: 'resumeUrl',
+      title: 'Resume URL',
+      type: 'url',
+      description: 'Link to your resume PDF. Defaults to /resume.pdf in the public folder when empty.'
+    },
+    {
       name: 'socials',
       title: 'Social Links',
       type: 'object',

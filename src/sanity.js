@@ -76,6 +76,7 @@ export async function getProfile() {
     creatorUrl,
     degree,
     year,
-    contactBlurb
+    contactBlurb,
+    resumeUrl
   }`)
 }

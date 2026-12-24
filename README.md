@@ -36,6 +36,12 @@ npm run build
 npm run preview
 ```
 
+### Resume download
+
+Drop your resume PDF at `public/resume.pdf` (it is served at `/resume.pdf` and linked from the
+hero, contact section, footer, and case-study pages). To point the site at a hosted file instead,
+fill **Profile → Resume URL** in Sanity Studio.
+
 ## Sanity Studio
 
 The active Studio lives in `sanity/portfolio-web` and matches the project ID used by the site.
@@ -51,7 +57,7 @@ npm run deploy   # deploy schema changes
 ### Content types
 
 - **Profile** — name, title, tagline, hero blurb, bio, email, roles, creator focus, degree, profile
-  year, contact blurb, social links.
+  year, contact blurb, resume URL, social links.
 - **Project** — title, description, category, index label, architecture, focus, tags, image, live
   link, GitHub link, display order.
 - **Skill** — name, category, display order.
@@ -61,6 +67,14 @@ uses the editorial copy from the design for the six known projects. Unknown proj
 generated index label.
 
 If Sanity is unreachable, the site renders a full set of fallback content so the layout never breaks.
+
+## Live NGN/USD pricing
+
+Service prices in the Services section render both the Naira amount and a USD estimate. The
+estimate is converted client-side from the live USD → NGN rate, fetched from
+`open.er-api.com` with `cdn.jsdelivr.net/.../currency-api` as a fallback. The latest rate is
+cached in `localStorage` for instant repeat renders, and a static fallback rate keeps prices
+visible if both providers are unreachable. See `src/composables/useExchangeRate.js`.
 
 ## Motion
 

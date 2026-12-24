@@ -71,7 +71,7 @@ const client = createClient({
 const queries = {
   profile: `*[_type == "profile"][0] {
     name, shortName, title, bio, email, socials, tagline, heroHeadline, heroBlurb, heroIntro, roles,
-    rolesLabel, focus, creator, creatorUrl, degree, year, contactBlurb
+    rolesLabel, focus, creator, creatorUrl, degree, year, contactBlurb, resumeUrl
   }`,
   projects: `*[_type == "project"] | order(order asc) {
     _id, title, "slug": slug.current, description, category, indexLabel, architecture, focus, role, outcome,
@@ -104,6 +104,7 @@ const fallback = {
     year: '2026',
     contactBlurb:
       'Hiring for a frontend engineering team or scoping a freelance product build? Send a note or reach out directly.',
+    resumeUrl: '/resume.pdf',
     socials: {
       github: 'https://github.com/mustapha0611',
       linkedin: 'https://www.linkedin.com/in/almustapha-sunusi/',
@@ -337,6 +338,10 @@ function buildShell({ profile, projects, experience, skills }) {
     .filter(Boolean)
   const email = safeUrl(`mailto:${profile.email || fallback.profile.email}`)
   const socials = socialLinks(profile)
+  const rawResume = String(
+    profile.resumeUrl || fallback.profile.resumeUrl || '/resume.pdf',
+  ).trim()
+  const resumeUrl = /^(https?:\/\/|\/)/i.test(rawResume) ? esc(rawResume) : '/resume.pdf'
 
   return `
     <header>
@@ -356,7 +361,7 @@ function buildShell({ profile, projects, experience, skills }) {
         </h1>
         <p>I'm <strong>${esc(profile.shortName || 'Mustapha')}</strong>, ${esc(profile.heroIntro || profile.heroBlurb)}</p>
         <p>Roles: ${esc(roles.join(', '))}</p>
-        <p><a href="#projects">Explore My Work</a> · <a href="#contact">Let's Connect</a>${email ? ` · <a href="${email}">Email ${esc(profile.name)}</a>` : ''}</p>
+        <p><a href="#projects">Explore My Work</a> · <a href="#contact">Let's Connect</a> · <a href="${resumeUrl}">Download Resume</a>${email ? ` · <a href="${email}">Email ${esc(profile.name)}</a>` : ''}</p>
         ${socials ? `<ul>${socials}</ul>` : ''}
       </section>
 
@@ -403,6 +408,7 @@ function buildShell({ profile, projects, experience, skills }) {
         <h2>Let's work together</h2>
         <p>${esc(profile.contactBlurb || fallback.profile.contactBlurb)}</p>
         ${email ? `<p><a href="${email}">${esc(profile.email || fallback.profile.email)}</a></p>` : ''}
+        <p><a href="${resumeUrl}">Download Resume</a></p>
         ${socials ? `<ul>${socials}</ul>` : ''}
       </section>
     </main>
@@ -885,6 +891,7 @@ ${urls
 - Roles: ${(content.profile.roles || []).join(', ')}
 - Focus: frontend, fullstack, and agentic AI engineering
 - Email: ${content.profile.email}
+- Resume: ${/^(https?:\/\/|\/)/i.test(content.profile.resumeUrl || '') ? (/^https?:\/\//i.test(content.profile.resumeUrl) ? content.profile.resumeUrl : `${siteUrl}${content.profile.resumeUrl}`) : `${siteUrl}/resume.pdf`}
 - Education: ${content.profile.degree || 'B.Sc. Computer Science'} — Ahmadu Bello University
 - Location: Nigeria (open to remote roles)
 ${socialLines}

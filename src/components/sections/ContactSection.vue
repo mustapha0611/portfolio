@@ -19,6 +19,13 @@
             <AppIcon name="mail" :size="18" class="text-on-surface" />
             <span>{{ email }}</span>
           </a>
+          <a
+            v-bind="resume"
+            class="inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-low px-gutter-md py-2 font-label text-label-md text-on-surface transition-colors duration-state-change ease-state-change hover:border-on-surface"
+          >
+            <AppIcon name="download" :size="18" class="text-on-surface" />
+            <span>Download Resume</span>
+          </a>
         </div>
 
         <div v-if="socialLinks.length" class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -110,6 +117,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import AppIcon from '../AppIcon.vue'
+import { getResumeLink } from '../../utils/resume'
 
 const props = defineProps({
   profile: {
@@ -130,6 +138,7 @@ const isSubmitting = ref(false)
 const status = ref('')
 
 const email = computed(() => props.profile?.email || 'mustaphasunusi5@gmail.com')
+const resume = computed(() => getResumeLink(props.profile))
 
 const contactBlurb = computed(
   () =>

@@ -39,6 +39,10 @@
       <path d="M7 17 17 7M8 7h9v9" />
     </template>
 
+    <template v-else-if="name === 'download'">
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+    </template>
+
     <template v-else-if="name === 'arrow-up'">
       <path d="M12 19V5M5 12l7-7 7 7" />
     </template>

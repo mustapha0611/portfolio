@@ -36,6 +36,13 @@
           >
             <span>Let's Connect</span>
           </a>
+          <a
+            v-bind="resume"
+            class="inline-flex flex-1 items-center justify-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-lowest px-gutter-lg py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-on-surface hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
+          >
+            <AppIcon name="download" :size="16" />
+            <span>Download Resume</span>
+          </a>
         </div>
       </div>
 
@@ -99,6 +106,7 @@
 <script setup>
 import { computed } from 'vue'
 import AppIcon from '../AppIcon.vue'
+import { getResumeLink } from '../../utils/resume'
 
 const props = defineProps({
   profile: {
@@ -140,6 +148,7 @@ const focus = computed(() => props.profile?.focus || 'Web Apps & Applied AI')
 const creator = computed(() => props.profile?.creator || 'TikTok · Tech & Workflows')
 const creatorUrl = computed(() => props.profile?.creatorUrl || '')
 const degree = computed(() => props.profile?.degree || 'B.Sc. Computer Science')
+const resume = computed(() => getResumeLink(props.profile))
 
 const marqueeRoles = computed(() => {
   const source = heroRoles.value.length ? heroRoles.value : fallbackRoles

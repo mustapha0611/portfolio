@@ -271,6 +271,7 @@ const fallbackProfile = {
   year: '2026',
   contactBlurb:
     'Hiring for a frontend engineering team or scoping a freelance product build? Send a note or reach out directly.',
+  resumeUrl: '/resume.pdf',
   socials: {
     github: 'https://github.com/mustapha0611',
     linkedin: 'https://www.linkedin.com/in/almustapha-sunusi/',

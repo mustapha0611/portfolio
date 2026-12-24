@@ -27,7 +27,7 @@
         class="flex flex-col justify-between gap-gutter-lg rounded-md border border-outline-variant bg-surface-lowest p-gutter-md transition-[transform,border-color] duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface md:p-gutter-lg"
       >
         <div class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
             <span
               class="rounded-sm px-2.5 py-1 font-label text-label-sm"
               :class="
@@ -38,7 +38,13 @@
             >
               {{ service.label }}
             </span>
-            <span class="font-label text-label-sm text-outline">{{ service.price }}</span>
+            <span
+              class="flex flex-col items-end gap-0.5 text-right font-label text-label-sm"
+              :title="`Converted at ₦${rateLabel} per $1`"
+            >
+              <span class="text-on-surface">{{ service.price }}</span>
+              <span class="text-outline">{{ usdPrice(service) }}</span>
+            </span>
           </div>
 
           <header class="flex flex-col gap-gutter-xs">
@@ -90,19 +96,41 @@
       </article>
     </div>
 
-    <p class="mt-gutter-lg font-body text-body-sm text-outline" data-animate="fade-up">
-      Final pricing depends on scope, integrations, and delivery timeline. Reach out for a tailored
-      estimate.
+    <p
+      class="mt-gutter-lg max-w-2xl font-body text-body-sm text-outline"
+      data-animate="fade-up"
+    >
+      {{ rateNote }} Final pricing depends on scope, integrations, and delivery timeline. Reach
+      out for a tailored estimate.
     </p>
   </section>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import AppIcon from '../AppIcon.vue'
+import { useExchangeRate } from '../../composables/useExchangeRate'
+
+const { ngnPerUsd, formatUsd, formatRate, isLive } = useExchangeRate()
+
+const rateLabel = computed(() => formatRate(ngnPerUsd.value))
+
+const rateNote = computed(() =>
+  isLive.value
+    ? `USD estimates update live at ₦${rateLabel.value} = $1.`
+    : `USD estimates use an approximate rate of ₦${rateLabel.value} = $1.`,
+)
+
+function usdPrice(service) {
+  const usd = formatUsd(service.amount / ngnPerUsd.value)
+  const suffix = service.interval ? `/${service.interval}` : ''
+  return `≈ ${usd}${suffix}`
+}
 
 const services = [
   {
     label: 'Web Applications',
+    amount: 200000,
     price: 'From ₦200,000',
     title: 'Web Application Development',
     description:
@@ -118,6 +146,7 @@ const services = [
   },
   {
     label: 'Applied AI',
+    amount: 300000,
     price: 'From ₦300,000',
     title: 'AI Solutions & Integration',
     description:
@@ -133,6 +162,8 @@ const services = [
   },
   {
     label: 'Ongoing Support',
+    amount: 60000,
+    interval: 'month',
     price: 'From ₦60,000/month',
     title: 'Application Maintenance & Support',
     description:

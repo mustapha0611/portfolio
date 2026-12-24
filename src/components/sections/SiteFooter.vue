@@ -12,8 +12,9 @@
           v-for="link in links"
           :key="link.label"
           :href="link.href"
-          :target="link.href.startsWith('mailto:') ? undefined : '_blank'"
-          :rel="link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'"
+          :target="link.target"
+          :rel="link.rel"
+          :download="link.download"
           :aria-label="link.label"
           class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface"
         >
@@ -28,6 +29,7 @@
 <script setup>
 import { computed } from 'vue'
 import AppIcon from '../AppIcon.vue'
+import { getResumeLink } from '../../utils/resume'
 
 const props = defineProps({
   profile: {
@@ -41,29 +43,34 @@ const year = computed(() => props.profile?.year || '2026')
 
 const links = computed(() => {
   const socials = props.profile?.socials || {}
+  const external = { target: '_blank', rel: 'noopener noreferrer' }
 
   return [
     {
       label: 'LinkedIn',
       icon: 'linkedin',
       href: socials.linkedin || 'https://www.linkedin.com/in/almustapha-sunusi/',
+      ...external,
     },
     {
       label: 'GitHub',
       icon: 'github',
       href: socials.github || 'https://github.com/mustapha0611',
+      ...external,
     },
     {
       label: 'TikTok',
       icon: 'tiktok',
       href: socials.tiktok || 'https://www.tiktok.com/@musteey.dev',
+      ...external,
     },
-    { label: 'Instagram', icon: 'instagram', href: socials.instagram },
+    { label: 'Instagram', icon: 'instagram', href: socials.instagram, ...external },
     {
       label: 'Email',
       icon: 'mail',
       href: `mailto:${props.profile?.email || 'mustaphasunusi5@gmail.com'}`,
     },
+    { label: 'Resume', icon: 'download', ...getResumeLink(props.profile) },
   ].filter((link) => Boolean(link.href))
 })
 </script>
