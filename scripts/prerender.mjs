@@ -361,7 +361,7 @@ function buildShell({ profile, projects, experience, skills }) {
         </h1>
         <p>I'm <strong>${esc(profile.shortName || 'Mustapha')}</strong>, ${esc(profile.heroIntro || profile.heroBlurb)}</p>
         <p>Roles: ${esc(roles.join(', '))}</p>
-        <p><a href="#projects">Explore My Work</a> · <a href="#contact">Let's Connect</a> · <a href="${resumeUrl}">Download Resume</a>${email ? ` · <a href="${email}">Email ${esc(profile.name)}</a>` : ''}</p>
+        <p><a href="#projects">View Work</a> · <a href="#contact">Let's Connect</a> · <a href="${resumeUrl}">Download Resume</a>${email ? ` · <a href="${email}">Email ${esc(profile.name)}</a>` : ''}</p>
         ${socials ? `<ul>${socials}</ul>` : ''}
       </section>
 

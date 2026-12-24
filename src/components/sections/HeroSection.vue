@@ -26,19 +26,19 @@
         <div class="flex w-full flex-wrap items-center gap-gutter-sm pt-gutter-xs sm:w-auto sm:gap-gutter-md">
           <a
             href="#projects"
-            class="inline-flex flex-1 items-center justify-center gap-gutter-sm rounded-full bg-primary px-gutter-lg py-3 font-body text-label-lg text-on-primary transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
+            class="inline-flex flex-auto items-center justify-center gap-gutter-sm whitespace-nowrap rounded-full bg-primary px-gutter-lg py-3 font-body text-label-lg text-on-primary transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
           >
-            <span>Explore My Work</span>
+            <span>View Work</span>
           </a>
           <a
             href="#contact"
-            class="inline-flex flex-1 items-center justify-center gap-gutter-sm rounded-full border border-on-surface bg-surface-lowest px-gutter-lg py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
+            class="inline-flex flex-auto items-center justify-center gap-gutter-sm whitespace-nowrap rounded-full border border-on-surface bg-surface-lowest px-gutter-lg py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
           >
             <span>Let's Connect</span>
           </a>
           <a
             v-bind="resume"
-            class="inline-flex flex-1 items-center justify-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-lowest px-gutter-lg py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-on-surface hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
+            class="inline-flex flex-auto items-center justify-center gap-gutter-xs whitespace-nowrap rounded-full border border-outline-variant bg-surface-lowest px-gutter-lg py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-on-surface hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:flex-none"
           >
             <AppIcon name="download" :size="16" />
             <span>Download Resume</span>
